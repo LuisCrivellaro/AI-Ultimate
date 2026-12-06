@@ -1,0 +1,335 @@
+---
+import Deck from '../../components/Deck.astro';
+import Seal from '../../components/Seal.astro';
+---
+<Deck title="Apresentação da oferta">
+  <!-- 1 -->
+  <section class="slide cover">
+    <div class="c-top"><Seal size="5.5em" /><span class="mono">Proposta de piloto</span></div>
+    <div>
+      <p class="eyebrow"><span class="sec">Para</span><span data-escritorio>Contábil Exemplo</span></p>
+      <h1>O mês fechado no prazo, <em>com a mesma equipe.</em></h1>
+    </div>
+    <div class="foot"><span>Sinete</span><span>Uso em reunião · as anotações em tracejado podem ser editadas</span></div>
+  </section>
+
+  <!-- 2: diagnóstico preenchido ao vivo -->
+  <section class="slide paper">
+    <div>
+      <p class="eyebrow"><span class="sec">01</span><span>O que ouvimos de vocês</span></p>
+      <h2>Diagnóstico</h2>
+    </div>
+    <dl class="diag">
+      <div><dt>Empresas atendidas</dt><dd contenteditable="true">— clique para preencher —</dd></div>
+      <div><dt>Canal principal</dt><dd contenteditable="true">WhatsApp</dd></div>
+      <div><dt>Maior dor citada</dt><dd contenteditable="true">— ex.: cobrar extratos no início do mês —</dd></div>
+      <div><dt>Quem cobra hoje</dt><dd contenteditable="true">— ex.: 2 assistentes do contábil —</dd></div>
+      <div><dt>Sistema contábil</dt><dd contenteditable="true">— ex.: Domínio, Questor, Alterdata… —</dd></div>
+      <div><dt>Prazo interno de fechamento</dt><dd contenteditable="true">— ex.: dia 10 —</dd></div>
+    </dl>
+    <div class="foot"><span>Sinete</span><span>02</span></div>
+  </section>
+
+  <!-- 3: ROI -->
+  <section class="slide">
+    <div>
+      <p class="eyebrow"><span class="sec">02</span><span>A conta, com os números de vocês</span></p>
+      <h2>Quanto da equipe vai para a rotina?</h2>
+    </div>
+    <div class="roi">
+      <form class="roi-in" id="roi" onsubmit="return false">
+        <label>Horas por semana em cobrança e dúvidas de rotina<input type="number" id="h" min="0" max="400" step="1" value="20" /></label>
+        <label>Custo por hora da equipe, em R$ (salário + encargos ÷ 176)<input type="number" id="c" min="0" max="500" step="1" value="35" /></label>
+        <label>Parcela absorvida pela automação, em % (premissa conservadora)<input type="number" id="p" min="0" max="100" step="5" value="40" /></label>
+      </form>
+      <div class="roi-out" aria-live="polite">
+        <div><p class="mono k">Capacidade liberada por mês</p><p class="big" id="hrs">—</p></div>
+        <div><p class="mono k">Equivalente em custo</p><p class="big" id="brl">—</p></div>
+        <p class="small muted" id="cmp">—</p>
+      </div>
+    </div>
+    <p class="small muted note">Exemplo para conversa, não promessa. O piloto mede o número real.</p>
+    <div class="foot"><span>Sinete</span><span>03</span></div>
+  </section>
+
+  <!-- 4: demo -->
+  <section class="slide paper split">
+    <div>
+      <p class="eyebrow"><span class="sec">03</span><span>Demonstração</span></p>
+      <h2>Vamos ver <em>funcionando.</em></h2>
+    </div>
+    <ol class="list">
+      <li><a href="/demonstracoes/coleta/" data-keep-query target="_blank">Coleta de Documentos →</a><span>régua de cobrança, recebimento e checklist</span></li>
+      <li><a href="/demonstracoes/atendimento/" data-keep-query target="_blank">Atendente de 1º nível →</a><span>guias, prazos e encaminhamento com resumo</span></li>
+      <li><a href="/demonstracoes/triagem/" data-keep-query target="_blank">Triagem e Resumo →</a><span>fila por setor e resumo diário</span></li>
+    </ol>
+    <div class="foot"><span>Sinete</span><span>04 · dados fictícios</span></div>
+  </section>
+
+  <!-- 5: proposta -->
+  <section class="slide lacre split">
+    <div>
+      <p class="eyebrow"><span class="sec">04</span><span>Proposta</span></p>
+      <h2>Piloto Fundador: <em>30 dias.</em></h2>
+    </div>
+    <dl class="defs light">
+      <div><dt>Escopo</dt><dd>Coleta de Documentos para até 50 empresas clientes escolhidas por vocês</dd></div>
+      <div><dt>Investimento</dt><dd>R$ 1.900, 100% abatidos da implantação se seguirem em até 15 dias</dd></div>
+      <div><dt>Do escritório</dt><dd>≈ 3 horas no total</dd></div>
+      <div><dt>Meta</dt><dd contenteditable="true">— ex.: 80% dos 50 clientes com documentos completos até o dia 5 —</dd></div>
+    </dl>
+    <div class="foot"><span>Sinete</span><span>05</span></div>
+  </section>
+
+  <!-- 6: depois do piloto -->
+  <section class="slide">
+    <div>
+      <p class="eyebrow"><span class="sec">05</span><span>Depois do piloto</span></p>
+      <h2>Se fizer sentido, <em>o plano completo.</em></h2>
+    </div>
+    <div class="three">
+      <div><h3>Essencial</h3><p class="small">até 300 empresas<br />Coleta + Atendente</p><p class="mono price">R$ 4.900 + R$ 1.190/mês</p></div>
+      <div><h3>Profissional</h3><p class="small">até 1.000 empresas<br />3 módulos + relatório + ajustes</p><p class="mono price">R$ 8.900 + R$ 2.190/mês</p></div>
+      <div><h3>Fundador</h3><p class="small">3 primeiros escritórios<br />40% off na implantação, mensalidade travada 12 meses</p><p class="mono price">em troca de um caso real</p></div>
+    </div>
+    <div class="foot"><span>Sinete</span><span>06</span></div>
+  </section>
+
+  <!-- 7: próximos passos -->
+  <section class="slide paper split">
+    <div>
+      <p class="eyebrow"><span class="sec">06</span><span>Próximos passos</span></p>
+      <h2>Do sim ao primeiro lembrete <em>em uma semana.</em></h2>
+    </div>
+    <ol class="steps">
+      <li><b>Hoje</b><span contenteditable="true">Proposta por e-mail</span></li>
+      <li><b>D+1</b><span contenteditable="true">Aceite e lista dos 50 clientes</span></li>
+      <li><b>D+2</b><span contenteditable="true">Diagnóstico de 1 hora</span></li>
+      <li><b>D+3 a D+6</b><span contenteditable="true">Configuração e revisão das mensagens</span></li>
+      <li><b>D+7</b><span contenteditable="true">Primeiros lembretes saem</span></li>
+    </ol>
+    <div class="foot"><span>Sinete</span><span>07</span></div>
+  </section>
+</Deck>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const fmt = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  function calc() {
+    const h = Math.max(0, Number($('h').value) || 0);
+    const c = Math.max(0, Number($('c').value) || 0);
+    const p = Math.min(100, Math.max(0, Number($('p').value) || 0)) / 100;
+    const horas = h * 4.3 * p;
+    const valor = horas * c;
+    document.getElementById('hrs')!.textContent = `${Math.round(horas)} h`;
+    document.getElementById('brl')!.textContent = fmt(valor);
+    const plano = 1190;
+    document.getElementById('cmp')!.textContent =
+      valor >= plano
+        ? `Acima da mensalidade do plano Essencial (${fmt(plano)}): a automação se paga.`
+        : `Abaixo da mensalidade do plano Essencial (${fmt(plano)}). Vale medir no piloto antes de decidir.`;
+  }
+  ['h', 'c', 'p'].forEach((id) => $(id).addEventListener('input', calc));
+  calc();
+</script>
+
+<style>
+  .cover {
+    grid-template-rows: auto 1fr;
+    background:
+      radial-gradient(60em 30em at 85% 10%, rgba(184, 67, 47, 0.16), transparent 60%),
+      linear-gradient(to right, var(--line-on-ink) 1px, transparent 1px) 0 0 / calc(100% / 12) 100%,
+      var(--ink);
+  }
+  .cover > div:nth-child(2) {
+    align-self: end;
+    margin-bottom: 3em;
+  }
+  .cover .eyebrow {
+    margin-bottom: 1.6em;
+  }
+  .cover .eyebrow span:last-child {
+    color: var(--paper);
+  }
+  .c-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .c-top .mono {
+    font-size: 1em;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-on-ink);
+  }
+  .slide:not(.split):not(.cover) {
+    align-content: start;
+    gap: 2.2em;
+  }
+  .split {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 5em;
+    align-items: center;
+  }
+  .slide .eyebrow {
+    margin-bottom: 1.4em;
+  }
+  .diag {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4em;
+  }
+  .diag > div,
+  .defs > div {
+    display: grid;
+    grid-template-columns: 12em 1fr;
+    gap: 1.5em;
+    padding: 1em 0;
+    border-top: 1px solid var(--line-on-paper);
+  }
+  .diag dt,
+  .defs dt {
+    font-family: var(--mono);
+    font-size: 0.95em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-top: 0.5em;
+    color: var(--muted-on-paper);
+  }
+  .diag dd,
+  .defs dd {
+    margin: 0;
+  }
+  .defs.light > div {
+    border-top-color: rgba(239, 235, 227, 0.3);
+  }
+  .defs.light dt {
+    color: rgba(239, 235, 227, 0.75);
+  }
+  .roi {
+    display: grid;
+    gap: 2.4em;
+  }
+  .roi-in {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3em;
+    align-items: end;
+  }
+  .roi-in label {
+    display: grid;
+    gap: 0.5em;
+    font-size: 1.25em;
+    color: var(--muted-on-ink);
+  }
+  .roi-in input {
+    font: 400 1.9em/1 var(--serif);
+    color: var(--paper);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line-on-ink);
+    padding: 0.2em 0;
+    width: 100%;
+  }
+  .roi-in input:focus {
+    outline: none;
+    border-bottom-color: var(--lacre-claro);
+  }
+  .roi-out {
+    border-top: 1px solid var(--line-on-ink);
+    padding-top: 1.2em;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3em;
+    align-items: end;
+  }
+  .roi-out .k {
+    margin: 0 0 0.6em;
+  }
+  .k {
+    font-size: 0.95em;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-on-ink);
+    margin-top: 1em;
+  }
+  .big {
+    font-family: var(--serif);
+    font-size: 5.5em !important;
+    line-height: 1 !important;
+    color: var(--paper);
+  }
+  .note {
+    margin-top: -0.6em;
+  }
+  .muted {
+    color: var(--muted-on-ink);
+  }
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .list li {
+    display: grid;
+    gap: 0.2em;
+    padding: 1em 0;
+    border-top: 1px solid var(--line-on-paper);
+  }
+  .list a {
+    font-family: var(--serif);
+    font-size: 1.7em;
+    text-decoration: none;
+  }
+  .list a:hover {
+    color: var(--lacre);
+  }
+  .list span {
+    font-size: 0.75em;
+    color: var(--muted-on-paper);
+  }
+  .three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3em;
+  }
+  .three > div {
+    border-top: 1px solid var(--paper);
+    padding-top: 1.4em;
+    display: grid;
+    gap: 0.8em;
+    align-content: start;
+  }
+  .three h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 2.8em;
+  }
+  .price {
+    font-size: 1.1em;
+    color: var(--lacre-claro);
+    letter-spacing: 0.06em;
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 7em 1fr;
+    gap: 1.5em;
+    padding: 0.8em 0;
+    border-top: 1px solid var(--line-on-paper);
+  }
+  .steps b {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 0.7em;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lacre);
+    padding-top: 0.4em;
+  }
+</style>

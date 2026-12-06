@@ -1,0 +1,213 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact } from '../data/site';
+const temCanais = Boolean(contact.email || contact.whatsappUrl || contact.linkedin || contact.calendar);
+---
+<Base title="Contato" description="Agende uma conversa de 20 minutos com a Sinete sobre a rotina de documentos e atendimento do seu escritório contábil.">
+  <section class="section paper contato">
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="eyebrow"><span class="sec">Contato</span><span>conversa de 20 minutos</span></p>
+        <h1 class="h1">Conte como é o fechamento <em>do seu escritório.</em></h1>
+        <p class="lead muted">Respondemos em até um dia útil para combinar uma conversa curta: 8 minutos para entender a rotina, 7 de demonstração e 5 para ver se o piloto faz sentido.</p>
+
+        <ol class="clauses steps">
+          <li><p>Você envia o formulário.</p></li>
+          <li><p>Respondemos por e-mail ou WhatsApp em até 1 dia útil.</p></li>
+          <li><p>Conversa por vídeo ou presencial, como preferir.</p></li>
+        </ol>
+
+        {temCanais && (
+          <div class="canais">
+            <p class="eyebrow">Ou fale direto</p>
+            <ul>
+              {contact.calendar && <li><a class="btn btn--ghost" href={contact.calendar} target="_blank" rel="noopener">Escolher horário na agenda</a></li>}
+              {contact.whatsappUrl && <li><a class="btn btn--ghost" href={contact.whatsappUrl} target="_blank" rel="noopener">WhatsApp comercial</a></li>}
+              {contact.email && <li><a class="btn btn--ghost" href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+              {contact.linkedin && <li><a class="btn btn--ghost" href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <form class="form" id="contato" novalidate data-has-channels={String(temCanais)}>
+        <div class="row2">
+          <div class="field">
+            <label for="nome">Seu nome *</label>
+            <input id="nome" name="nome" autocomplete="name" required maxlength="80" />
+            <span class="err" data-for="nome"></span>
+          </div>
+          <div class="field">
+            <label for="escritorio">Escritório *</label>
+            <input id="escritorio" name="escritorio" autocomplete="organization" required maxlength="100" />
+            <span class="err" data-for="escritorio"></span>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="email">E-mail *</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" />
+            <span class="err" data-for="email"></span>
+          </div>
+          <div class="field">
+            <label for="telefone">WhatsApp (opcional)</label>
+            <input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(11) 90000-0000" />
+            <span class="err" data-for="telefone"></span>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="clientes">Empresas atendidas</label>
+            <select id="clientes" name="clientes">
+              <option value="">Selecione</option>
+              <option>até 150</option>
+              <option>150 a 300</option>
+              <option>300 a 1.000</option>
+              <option>mais de 1.000</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="assunto">Assunto</label>
+            <select id="assunto" name="assunto">
+              <option value="conversa">Conversa de 20 minutos</option>
+              <option value="piloto">Piloto Fundador</option>
+              <option value="link">Demonstração personalizada</option>
+              <option value="outro">Outro assunto</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="mensagem">O que mais toma tempo da equipe hoje?</label>
+          <textarea id="mensagem" name="mensagem" maxlength="2000" placeholder="Ex.: cobrar extratos no começo do mês, responder pedidos de guia…"></textarea>
+          <span class="err" data-for="mensagem"></span>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="website">Não preencha</label>
+          <input id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+        <label class="consent">
+          <input type="checkbox" id="consent" name="consent" required />
+          <span>Concordo que a Sinete use estes dados apenas para responder a este contato, conforme a <a href="/privacidade/">política de privacidade</a>. *</span>
+        </label>
+        <span class="err" data-for="consent"></span>
+
+        <button class="btn btn--lacre submit" type="submit">
+          <span class="lbl">Enviar</span> <span class="arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { initContato } from '../scripts/contato';
+  initContato();
+</script>
+
+<style>
+  .contato {
+    min-height: 80vh;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .copy {
+    display: grid;
+    gap: 1.5rem;
+    position: sticky;
+    top: 7rem;
+  }
+  .steps > li {
+    padding-block: 0.9rem;
+    grid-template-columns: 2.5rem 1fr;
+  }
+  .canais ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.8rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .form {
+    display: grid;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid var(--line-on-paper);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+  }
+  .row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .consent {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    font-size: var(--fs-small);
+    color: var(--muted-on-paper);
+  }
+  .consent input {
+    margin-top: 0.25rem;
+    accent-color: var(--lacre);
+    width: 1.05rem;
+    height: 1.05rem;
+    flex: none;
+  }
+  .err {
+    color: var(--lacre);
+    font-size: var(--fs-small);
+  }
+  .submit {
+    justify-self: start;
+    min-width: 10rem;
+    justify-content: center;
+  }
+  .submit[aria-busy='true'] .arrow {
+    animation: blink 1s infinite;
+  }
+  .status:empty {
+    display: none;
+  }
+  .status {
+    padding: 1rem;
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    border: 1px solid var(--line-on-paper);
+  }
+  .status[data-kind='ok'] {
+    border-color: var(--verde);
+    color: var(--verde);
+  }
+  .status[data-kind='erro'] {
+    border-color: var(--lacre);
+    color: var(--lacre);
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0.2;
+    }
+  }
+  @media (max-width: 860px) {
+    .grid,
+    .row2 {
+      grid-template-columns: 1fr;
+    }
+    .copy {
+      position: static;
+    }
+  }
+</style>

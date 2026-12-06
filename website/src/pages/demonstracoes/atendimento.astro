@@ -1,0 +1,261 @@
+---
+import DemoLayout from '../../components/DemoLayout.astro';
+import Seal from '../../components/Seal.astro';
+import '../../styles/demo.css';
+
+const sugestoes = [
+  'Oi, bom dia!',
+  'Me manda a guia do imposto deste mês?',
+  'Quando vence?',
+  'Vocês já receberam meus documentos?',
+  'Preciso da 2ª via do boleto de honorários',
+  'Vou contratar um funcionário, o que faço?',
+  'Vale a pena mudar de regime com a reforma tributária?',
+  'Quero falar com alguém',
+];
+---
+<DemoLayout
+  slug="atendimento"
+  cenario="Os clientes do escritório mandam as mesmas perguntas todos os dias, a qualquer hora: guia, prazo, documento, boleto. Cada uma interrompe alguém da equipe que deveria estar apurando ou conciliando."
+  como={[
+    'O escritório aprova uma base de respostas: guias, prazos, documentos, honorários, DP, IRPF.',
+    'O assistente identifica o cliente pelo número e responde com os dados dele (guia do mês, pendências, vencimentos).',
+    'Perguntas técnicas ou fora da base nunca são improvisadas: vão para a pessoa certa, com um resumo.',
+    'Cada resposta mostra de onde veio, com que confiança e o que foi feito. Tudo auditável.',
+  ]}
+  real={[
+    'A pergunta é interpretada por um modelo de IA, que entende variações de escrita. Nesta demo, a interpretação usa palavras-chave.',
+    'As guias e boletos são os arquivos que a equipe já gera; o assistente só localiza e envia.',
+    'Os encaminhamentos chegam à fila da equipe (painel, e-mail ou o sistema que vocês já usam).',
+    'Respostas usam somente o conteúdo aprovado e revisado periodicamente pelo escritório.',
+  ]}
+>
+  <div class="toolbar">
+    <label class="sr-only" for="cliente">Cliente simulado</label>
+    <select class="input-dark cli" id="cliente"></select>
+    <label class="switch">
+      <input type="checkbox" id="fora" />
+      <span class="track" aria-hidden="true"></span>
+      <span>Simular 22h (fora do horário)</span>
+    </label>
+    <span class="mono res">Resolvidas sem a equipe: <strong id="m-res">0/0</strong></span>
+  </div>
+
+  <div class="layout">
+    <div class="phone">
+      <div class="phone-top">
+        <Seal size={32} />
+        <div class="who"><strong data-escritorio>Contábil Exemplo</strong><span>assistente · WhatsApp oficial</span></div>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <form id="form" class="composer" autocomplete="off">
+        <label class="sr-only" for="pergunta">Escreva como se fosse o cliente</label>
+        <input id="pergunta" class="input-dark" maxlength="400" placeholder="Escreva como se fosse o cliente…" />
+        <button class="btn btn--lacre send" type="submit" aria-label="Enviar">→</button>
+      </form>
+    </div>
+
+    <div class="right">
+      <div class="panel">
+        <div class="panel-head"><span>Experimente perguntar</span></div>
+        <div class="panel-body chips-q">
+          {sugestoes.map((s) => <button type="button" class="q" data-q={s}>{s}</button>)}
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span>Por dentro da última resposta</span></div>
+        <div class="panel-body">
+          <div class="meter conf"><span id="conf-bar"></span></div>
+          <dl class="inside" id="inside">
+            <dt>Intenção</dt><dd class="muted">Envie uma mensagem para ver como o assistente decide.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span>Fila da equipe</span><span>encaminhamentos</span></div>
+        <div class="panel-body">
+          <p class="muted small" id="fila-vazia">Nada encaminhado ainda. Tente uma pergunta técnica ou peça para falar com alguém.</p>
+          <ul class="fila" id="fila"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</DemoLayout>
+
+<script>
+  import { initAtendimento } from '../../scripts/atendimento';
+  initAtendimento();
+</script>
+
+<style>
+  .cli {
+    width: auto;
+    min-width: 16rem;
+  }
+  .switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: var(--muted-on-ink);
+  }
+  .switch input {
+    position: absolute;
+    opacity: 0;
+  }
+  .track {
+    width: 2.4rem;
+    height: 1.35rem;
+    border-radius: 1rem;
+    border: 1px solid var(--line-on-ink);
+    position: relative;
+    transition: background 0.2s;
+  }
+  .track::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: calc(1.35rem - 6px);
+    height: calc(1.35rem - 6px);
+    border-radius: 50%;
+    background: var(--muted-on-ink);
+    transition: transform 0.25s var(--ease);
+  }
+  .switch input:checked + .track {
+    background: var(--lacre);
+    border-color: var(--lacre);
+  }
+  .switch input:checked + .track::after {
+    transform: translateX(1.05rem);
+    background: var(--paper);
+  }
+  .switch input:focus-visible + .track {
+    outline: 2px solid var(--lacre-claro);
+    outline-offset: 3px;
+  }
+  .res {
+    margin-left: auto;
+    color: var(--muted-on-ink);
+    text-transform: uppercase;
+  }
+  .res strong {
+    color: var(--paper);
+    font-weight: 500;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .phone {
+    height: 40rem;
+  }
+  .composer {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.6rem 0.2rem 0.2rem;
+  }
+  .composer .input-dark {
+    border-radius: 2rem;
+    padding-inline: 1rem;
+  }
+  .send {
+    min-height: 2.75rem;
+    width: 2.75rem;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.1rem;
+  }
+  .right {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+  .chips-q {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .q {
+    font: 400 0.85rem/1.3 var(--sans);
+    color: var(--paper);
+    background: transparent;
+    border: 1px solid var(--line-on-ink);
+    border-radius: 2rem;
+    padding: 0.45rem 0.8rem;
+    cursor: pointer;
+    text-align: left;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+  }
+  .q:hover {
+    border-color: var(--lacre-claro);
+    background: rgba(215, 90, 64, 0.06);
+  }
+  .conf {
+    margin-bottom: 1rem;
+  }
+  .conf :global(span[data-low='true']) {
+    background: var(--lacre-claro);
+  }
+  .inside {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0.55rem 1rem;
+    font-size: 0.9rem;
+  }
+  .inside :global(dt) {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-on-ink);
+    padding-top: 0.2rem;
+  }
+  .inside :global(dd) {
+    margin: 0;
+  }
+  .small {
+    font-size: 0.85rem;
+  }
+  .fila {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    max-height: 18rem;
+    overflow-y: auto;
+  }
+  .fila :global(li) {
+    display: grid;
+    gap: 0.35rem;
+    justify-items: start;
+    padding: 0.8rem;
+    border: 1px solid var(--line-on-ink);
+    border-radius: var(--radius);
+    animation: rise 0.35s var(--ease) both;
+    font-size: 0.88rem;
+  }
+  .fila :global(.t) {
+    color: var(--muted-on-ink);
+  }
+  @media (max-width: 960px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .phone {
+      height: 32rem;
+    }
+    .res {
+      margin-left: 0;
+    }
+  }
+</style>

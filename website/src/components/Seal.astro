@@ -1,0 +1,24 @@
+---
+import { SEAL_EDGE, SEAL_S } from '../data/seal';
+interface Props {
+  size?: number | string;
+  fill?: string;
+  detail?: string;
+  class?: string;
+  label?: string;
+}
+const { size = 40, fill = 'var(--lacre)', detail = 'var(--paper)', class: cls = '', label } = Astro.props;
+---
+<svg
+  class:list={['seal', cls]}
+  viewBox="0 0 64 64"
+  width={size}
+  height={size}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  <path d={SEAL_EDGE} fill={fill}></path>
+  <circle cx="32" cy="32" r="21" fill="none" stroke={detail} stroke-width="1.1" opacity=".55"></circle>
+  <path d={SEAL_S} fill="none" stroke={detail} stroke-width="3.4" stroke-linecap="round"></path>
+</svg>

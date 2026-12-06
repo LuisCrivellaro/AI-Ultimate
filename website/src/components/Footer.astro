@@ -1,0 +1,116 @@
+---
+import Seal from './Seal.astro';
+import { contact, nav, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <div class="brandcol">
+        <Seal size={44} />
+        <p class="tag serif">{site.tagline}</p>
+        <p class="muted small">Automação com IA para escritórios contábeis. Implantação feita por nós, no WhatsApp oficial do escritório.</p>
+      </div>
+
+      <nav aria-label="Rodapé" class="cols">
+        <div>
+          <p class="eyebrow">Navegação</p>
+          <ul>
+            <li><a href="/">Início</a></li>
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            <li><a href="/contato/">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">Demonstrações</p>
+          <ul>
+            <li><a href="/demonstracoes/coleta/">Coleta de Documentos</a></li>
+            <li><a href="/demonstracoes/atendimento/">Atendente de 1º nível</a></li>
+            <li><a href="/demonstracoes/triagem/">Triagem e Resumo</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">Contato</p>
+          <ul>
+            <li><a href="/contato/">Formulário</a></li>
+            {contact.email && <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+            {contact.whatsappUrl && <li><a href={contact.whatsappUrl} rel="noopener" target="_blank">WhatsApp comercial</a></li>}
+            {contact.linkedin && <li><a href={contact.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>}
+            <li><a href="/privacidade/">Privacidade</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <hr class="rule" />
+    <div class="bottom mono">
+      <span>© {year} Sinete</span>
+      <span>Feito no Brasil · WhatsApp oficial · LGPD desde o contrato</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    border-top: 1px solid var(--line-on-ink);
+    padding-block: 4.5rem 2rem;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: 1.1fr 2fr;
+    gap: 3rem;
+    padding-bottom: 3.5rem;
+  }
+  .brandcol {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    max-width: 22rem;
+  }
+  .tag {
+    font-size: 1.8rem;
+    line-height: 1.1;
+  }
+  .small {
+    font-size: var(--fs-small);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .cols ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .cols a {
+    text-decoration: none;
+    color: var(--muted-on-ink);
+    font-size: 0.93rem;
+    word-break: break-word;
+  }
+  .cols a:hover {
+    color: var(--paper);
+  }
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    color: var(--muted-on-ink);
+    text-transform: uppercase;
+  }
+  @media (max-width: 860px) {
+    .top {
+      grid-template-columns: 1fr;
+    }
+    .cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,547 @@
+---
+import Base from '../layouts/Base.astro';
+import Seal from '../components/Seal.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { demos } from '../data/site';
+
+const rows = [
+  { emp: 'Padaria Grão Fino', doc: 'Extrato bancário', d: 1 },
+  { emp: 'Oficina Torque Sul', doc: 'Notas de entrada', d: 2 },
+  { emp: 'Clínica Vértebra', doc: 'Folha de ponto', d: 3 },
+  { emp: 'Ateliê Linha & Cor', doc: 'Extrato do cartão', d: 4 },
+  { emp: 'Transportes Rota 9', doc: 'XML das NF-e', d: 5 },
+];
+
+const passos = [
+  { dia: 'Dia 1', t: 'Diagnóstico', d: 'Uma hora com o sócio ou coordenador: setores, perguntas frequentes, documentos por tipo de cliente.' },
+  { dia: 'Dias 1–4', t: 'WhatsApp oficial', d: 'Configuramos a API oficial da Meta no número do escritório. Vocês só autorizam.' },
+  { dia: 'Dias 2–5', t: 'Base aprovada', d: 'Escrevemos as respostas e a régua de cobrança. O escritório revisa e aprova, palavra por palavra.' },
+  { dia: 'Dias 5–8', t: 'Testes internos', d: 'A equipe conversa com o assistente antes de qualquer cliente. Ajustamos o que precisar.' },
+  { dia: 'Dias 8–10', t: 'Piloto controlado', d: 'Liga para um grupo escolhido de clientes. Medimos e corrigimos.' },
+  { dia: 'Dia 10', t: 'Operação', d: 'Ativação geral, treinamento de uma hora e acompanhamento mensal.' },
+];
+---
+<Base title="Sinete">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow rise" style="--d:0"><span class="sec">Sinete</span><span>Automação com IA para escritórios contábeis</span></p>
+        <h1 class="display rise" style="--d:1">O mês fecha no prazo. <em>Sem ninguém correndo atrás de extrato.</em></h1>
+        <p class="lead muted rise" style="--d:2">
+          Implantamos no WhatsApp oficial do seu escritório um assistente que cobra e organiza os documentos dos clientes,
+          responde as dúvidas de rotina e entrega o resto à pessoa certa, já resumido.
+        </p>
+        <div class="hero-cta rise" style="--d:3">
+          <a class="btn btn--lacre" href="/demonstracoes/">Ver as demonstrações <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="/contato/">Conversa de 20 minutos</a>
+        </div>
+        <ul class="hero-facts mono rise" style="--d:4">
+          <li>WhatsApp oficial (Meta Cloud API)</li>
+          <li>IA só responde o que vocês aprovam</li>
+          <li>Implantação em ~10 dias úteis</li>
+        </ul>
+      </div>
+
+      <figure class="ledger rise" style="--d:3" aria-label="Ilustração: checklist de documentos do mês sendo concluído automaticamente">
+        <div class="sheet">
+          <div class="sheet-head mono">
+            <span>Fechamento · Novembro</span>
+            <span>Protocolo 0042</span>
+          </div>
+          <ol class="sheet-rows">
+            {rows.map((r) => (
+              <li style={`--i:${r.d}`}>
+                <span class="emp">{r.emp}</span>
+                <span class="doc">{r.doc}</span>
+                <span class="st">
+                  <span class="stamp stamp--ambar pend">Pendente</span>
+                  <span class="stamp stamp--verde ok">Recebido</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <div class="sheet-foot">
+            <span class="mono">5 de 5 recebidos · conferido automaticamente</span>
+            <Seal size={78} class="stamp-seal" />
+          </div>
+        </div>
+        <figcaption class="mono">Ilustração · empresas fictícias</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section class="section paper" id="problema">
+    <div class="wrap grid-12">
+      <div class="col-l">
+        <SectionHead sec="01" label="O problema">Todo mês, <em>a mesma novela.</em></SectionHead>
+        <p class="lead muted">
+          O WhatsApp virou o canal principal do escritório, mas não foi feito para gerir 300 clientes.
+          A equipe vira cobradora de documento e central de dúvidas, e o trabalho técnico espera.
+        </p>
+      </div>
+      <ol class="clauses col-r">
+        <li class="reveal">
+          <div>
+            <h3>Cobrança manual de documentos</h3>
+            <p class="muted">Extrato, nota, folha de ponto: alguém manda mensagem cliente por cliente, todo mês, e o fechamento atrasa esperando o último arquivo.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <div>
+            <h3>A mesma pergunta, quarenta vezes</h3>
+            <p class="muted">"Enviou minha guia?", "qual o prazo?", "o que preciso mandar?". Perguntas simples que interrompem quem deveria estar apurando.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <div>
+            <h3>Mensagens presas em celulares</h3>
+            <p class="muted">Cada pessoa atende pelo próprio aparelho. Sem histórico, sem dono, sem saber o que ficou sem resposta.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <div>
+            <h3>Mais trabalho, mesma equipe</h3>
+            <p class="muted">A transição da Reforma Tributária aumenta a demanda dos clientes em 2026 e 2027. Contratar para a rotina é a solução mais cara.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SOLUÇÃO -->
+  <section class="section" id="solucao">
+    <div class="wrap">
+      <SectionHead sec="02" label="O que entregamos">Três módulos. <em>Um assistente com o nome do seu escritório.</em></SectionHead>
+      <div class="modules">
+        {demos.map((d) => (
+          <article class="module reveal">
+            <span class="num mono">{d.numero}</span>
+            <h3 class="mt serif">{d.titulo}</h3>
+            <p class="muted desc">{d.resumo}</p>
+            <p class="ben"><span class="stamp stamp--verde">Resultado</span> {d.beneficio}</p>
+            <a class="link-arrow" href={`/demonstracoes/${d.slug}/`}>Testar a demonstração <span aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section class="section paper" id="processo">
+    <div class="wrap">
+      <SectionHead sec="03" label="Como funciona">Do diagnóstico à operação <em>em cerca de dez dias úteis.</em></SectionHead>
+      <ol class="steps">
+        {passos.map((p, i) => (
+          <li class="reveal" style={`transition-delay:${i * 60}ms`}>
+            <span class="mono day">{p.dia}</span>
+            <h3>{p.t}</h3>
+            <p class="muted">{p.d}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="muted note">Do lado do escritório: cerca de 3 horas no total, entre diagnóstico, aprovação da base e treinamento.</p>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="section" id="diferenciais">
+    <div class="wrap grid-12">
+      <div class="col-l">
+        <SectionHead sec="04" label="Por que a Sinete">IA com <em>rédea curta.</em></SectionHead>
+        <p class="lead muted">Um escritório contábil vende confiança. A automação precisa ter o mesmo padrão: previsível, registrada e sob controle de vocês.</p>
+      </div>
+      <dl class="diffs col-r">
+        <div class="reveal"><dt>Só o que foi aprovado</dt><dd>O assistente responde a partir da base que o escritório revisou. Fora dela, não improvisa: encaminha para uma pessoa com o resumo da conversa.</dd></div>
+        <div class="reveal"><dt>WhatsApp oficial</dt><dd>Usamos apenas a API oficial da Meta, no número do escritório. Nada de ferramenta não oficial que arrisca bloqueio.</dd></div>
+        <div class="reveal"><dt>Feito sob medida, por nós</dt><dd>Não é um software para o escritório configurar. Nós implantamos, ajustamos e acompanhamos todo mês.</dd></div>
+        <div class="reveal"><dt>LGPD desde o contrato</dt><dd>Acordo de operador de dados, retenção mínima, registro de acesso e exclusão no encerramento.</dd></div>
+        <div class="reveal"><dt>Custo transparente</dt><dd>Mensalidade com franquia de uso. Se passar dela, o excedente é repassado a custo, com relatório.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- CTA PILOTO -->
+  <section class="pilot">
+    <div class="wrap pilot-grid">
+      <div>
+        <p class="eyebrow"><span class="sec">§ 05</span><span>Piloto Fundador</span></p>
+        <h2 class="h2">Teste com 50 clientes do seu escritório, <em>por 30 dias.</em></h2>
+      </div>
+      <div class="pilot-side">
+        <p>Estamos selecionando três escritórios fundadores para construir os primeiros casos com números medidos de verdade. O valor do piloto é abatido da implantação se vocês seguirem.</p>
+        <a class="btn btn--lacre" href="/diagnostico/">Conhecer o piloto <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3rem, 2rem + 5vw, 7rem) clamp(4rem, 3rem + 6vw, 8rem);
+    background:
+      radial-gradient(60rem 30rem at 85% 10%, rgba(184, 67, 47, 0.12), transparent 60%),
+      linear-gradient(to right, var(--line-on-ink) 1px, transparent 1px) 0 0 / calc(100% / 12) 100%,
+      var(--ink);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+  }
+  .hero-copy {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .hero-facts {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    color: var(--muted-on-ink);
+    text-transform: uppercase;
+  }
+  .hero-facts li::before {
+    content: '✓';
+    color: var(--verde-claro);
+    margin-right: 0.5rem;
+  }
+
+  /* Folha do livro-razão animada */
+  .ledger {
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    justify-items: end;
+  }
+  .ledger figcaption {
+    color: var(--muted-on-ink);
+    text-transform: uppercase;
+  }
+  .sheet {
+    width: 100%;
+    max-width: 30rem;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.4rem 1.2rem 2.2rem;
+    position: relative;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.4) inset,
+      0 40px 80px -30px rgba(0, 0, 0, 0.7),
+      14px 14px 0 -1px var(--ink-3);
+    background-image: linear-gradient(to bottom, transparent calc(100% - 1px), var(--line-on-paper) 0);
+    background-size: 100% 2.4rem;
+    transform: rotate(-1.2deg);
+  }
+  .sheet::before {
+    content: '';
+    position: absolute;
+    left: 1.2rem;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--lacre);
+    opacity: 0.6;
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    text-transform: uppercase;
+    color: var(--muted-on-paper);
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--ink);
+  }
+  .sheet-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sheet-rows li {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr auto;
+    gap: 0.75rem;
+    align-items: center;
+    min-height: 2.4rem;
+    font-size: 0.86rem;
+  }
+  .emp {
+    font-weight: 600;
+  }
+  .doc {
+    color: var(--muted-on-paper);
+  }
+  .st {
+    display: grid;
+    justify-items: end;
+  }
+  .st > * {
+    grid-area: 1 / 1;
+  }
+  .pend {
+    animation: out 0.4s var(--ease) both;
+    animation-delay: calc(0.9s + var(--i) * 0.55s);
+  }
+  .ok {
+    animation: in 0.4s var(--ease) both;
+    animation-delay: calc(0.9s + var(--i) * 0.55s);
+  }
+  @keyframes out {
+    to {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+  }
+  @keyframes in {
+    from {
+      opacity: 0;
+      transform: scale(1.15);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .sheet-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--ink);
+    margin-top: 0.2rem;
+  }
+  .sheet-foot .mono {
+    color: var(--verde);
+    text-transform: uppercase;
+    font-size: 0.66rem;
+    animation: in 0.5s var(--ease) both;
+    animation-delay: 4s;
+  }
+  :global(.stamp-seal) {
+    margin: -2.2rem -0.4rem -0.6rem 0;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+    animation: press 0.6s cubic-bezier(0.3, 1.6, 0.4, 1) both;
+    animation-delay: 4.1s;
+  }
+  @keyframes press {
+    from {
+      opacity: 0;
+      transform: scale(1.9) rotate(-28deg);
+    }
+    60% {
+      opacity: 1;
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) rotate(-8deg);
+    }
+  }
+
+  /* layout de colunas */
+  .col-l {
+    grid-column: 1 / span 5;
+    align-self: start;
+    position: sticky;
+    top: 7rem;
+  }
+  .col-r {
+    grid-column: 7 / span 6;
+  }
+  .clauses h3 {
+    margin-bottom: 0.5rem;
+    font-size: var(--fs-h3);
+  }
+
+  /* módulos */
+  .modules {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line-on-ink);
+  }
+  .module {
+    display: grid;
+    align-content: start;
+    gap: 1.1rem;
+    padding: 2rem 2rem 2.4rem 0;
+    border-right: 1px solid var(--line-on-ink);
+  }
+  .module + .module {
+    padding-left: 2rem;
+  }
+  .module:last-child {
+    border-right: 0;
+  }
+  .num {
+    color: var(--lacre-claro);
+  }
+  .mt {
+    font-size: 2.1rem;
+    font-weight: 400;
+    line-height: 1.05;
+  }
+  .desc {
+    min-height: 7.5em;
+  }
+  .ben {
+    font-size: 0.95rem;
+    display: grid;
+    gap: 0.6rem;
+    justify-items: start;
+  }
+
+  /* passos */
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border-top: 1px solid var(--ink);
+  }
+  .steps li {
+    padding: 1.4rem 1.2rem 0 0;
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    position: relative;
+  }
+  .steps li::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--lacre);
+  }
+  .day {
+    color: var(--lacre);
+    text-transform: uppercase;
+  }
+  .steps p {
+    font-size: 0.92rem;
+  }
+  .note {
+    margin-top: 3rem;
+    font-size: var(--fs-small);
+  }
+
+  /* diferenciais */
+  .diffs {
+    margin: 0;
+  }
+  .diffs > div {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    gap: 1.5rem;
+    padding-block: 1.6rem;
+    border-top: 1px solid var(--line-on-ink);
+  }
+  .diffs dt {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    line-height: 1.1;
+  }
+  .diffs dd {
+    margin: 0;
+    color: var(--muted-on-ink);
+  }
+
+  /* piloto */
+  .pilot {
+    background: var(--lacre);
+    color: var(--paper);
+    padding-block: clamp(4rem, 3rem + 4vw, 6.5rem);
+  }
+  .pilot .eyebrow,
+  .pilot .eyebrow .sec {
+    color: rgba(239, 235, 227, 0.8);
+  }
+  .pilot .h2 em {
+    color: var(--ink);
+  }
+  .pilot-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3rem;
+    align-items: end;
+  }
+  .pilot-grid .eyebrow {
+    margin-bottom: 1.2rem;
+  }
+  .pilot-side {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+  .pilot .btn--lacre {
+    --bg: var(--ink);
+    --bd: var(--ink);
+  }
+  .pilot .btn--lacre:hover {
+    --bg: var(--ink-3);
+    --bd: var(--ink-3);
+  }
+
+  @media (max-width: 1020px) {
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 2.5rem;
+    }
+  }
+  @media (max-width: 860px) {
+    .hero-grid,
+    .pilot-grid {
+      grid-template-columns: 1fr;
+    }
+    .ledger {
+      justify-items: stretch;
+    }
+    .col-l,
+    .col-r {
+      grid-column: 1 / -1;
+      position: static;
+    }
+    .modules {
+      grid-template-columns: 1fr;
+    }
+    .module,
+    .module + .module {
+      padding: 2rem 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--line-on-ink);
+    }
+    .desc {
+      min-height: 0;
+    }
+    .diffs > div {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+  }
+  @media (max-width: 560px) {
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+    .sheet-rows li {
+      grid-template-columns: 1fr auto;
+    }
+    .doc {
+      display: none;
+    }
+  }
+</style>

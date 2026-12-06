@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Seal from '../components/Seal.astro';
+---
+<Base title="Página não encontrada" noindex>
+  <section class="nf">
+    <div class="wrap inner">
+      <Seal size={96} fill="transparent" detail="var(--lacre-claro)" />
+      <p class="eyebrow"><span class="sec">Erro 404</span><span>documento não localizado</span></p>
+      <h1 class="h1">Este documento <em>não está no arquivo.</em></h1>
+      <p class="lead muted">O endereço pode ter mudado. Comece pela página inicial ou veja as demonstrações.</p>
+      <div class="cta">
+        <a class="btn btn--lacre" href="/">Página inicial</a>
+        <a class="btn btn--ghost" href="/demonstracoes/">Demonstrações</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    padding-block: 6rem 8rem;
+  }
+  .inner {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+    max-width: 44rem;
+    margin-left: max(var(--gutter), calc((100% - var(--max)) / 2));
+  }
+  .inner :global(.seal path:first-child) {
+    stroke: var(--lacre-claro);
+    stroke-dasharray: 3 3;
+  }
+  .cta {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+</style>

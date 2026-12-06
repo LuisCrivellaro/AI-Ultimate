@@ -1,0 +1,269 @@
+---
+import DemoLayout from '../../components/DemoLayout.astro';
+import Seal from '../../components/Seal.astro';
+import '../../styles/demo.css';
+---
+<DemoLayout
+  slug="coleta"
+  cenario="Escritório com centenas de empresas clientes. Todo mês a equipe precisa de extratos, notas e folhas de ponto para fechar a contabilidade, e hoje cobra cada cliente manualmente pelo WhatsApp."
+  como={[
+    'O escritório define, por cliente, quais documentos são necessários no mês.',
+    'A régua roda sozinha: lembrete inicial, segundo lembrete só para quem falta, último aviso e, por fim, uma tarefa para a equipe.',
+    'Cada arquivo recebido é identificado (extrato, nota, folha…) e marcado no checklist. XML de NF-e é lido e conferido.',
+    'Arquivo que o assistente não reconhece vai para revisão humana. Tudo fica registrado.',
+  ]}
+  real={[
+    'Mensagens saem do número oficial do escritório pela WhatsApp Cloud API, com modelos aprovados pela Meta.',
+    'A identificação usa IA para ler PDF, foto e XML, não só o nome do arquivo como nesta demo.',
+    'Arquivos ficam em armazenamento do escritório, com retenção definida em contrato (LGPD).',
+    'O painel pode ser integrado ao sistema de gestão do escritório, quando houver API.',
+  ]}
+>
+  <div class="toolbar">
+    <ol class="regua" aria-label="Etapas da régua de cobrança">
+      <li data-step="0"><span class="mono">D-5</span> Lembrete inicial</li>
+      <li data-step="1"><span class="mono">D-2</span> 2º lembrete</li>
+      <li data-step="2"><span class="mono">D0</span> Último aviso</li>
+      <li data-step="3"><span class="mono">D+2</span> Equipe assume</li>
+    </ol>
+    <div class="actions">
+      <button class="btn btn--lacre" id="run" type="button">Executar etapa D-5 <span class="arrow" aria-hidden="true">→</span></button>
+      <button class="btn btn--ghost" id="reset" type="button">Reiniciar</button>
+    </div>
+  </div>
+
+  <div class="metrics" aria-live="polite">
+    <div class="metric"><span class="v" id="m-docs">0/0</span><span class="k">Documentos recebidos</span><div class="meter"><span id="m-meter"></span></div></div>
+    <div class="metric"><span class="v" id="m-full">0</span><span class="k">Clientes completos</span></div>
+    <div class="metric"><span class="v" id="m-sent">0</span><span class="k">Lembretes enviados</span></div>
+    <div class="metric"><span class="v" id="m-human">0</span><span class="k">Para a equipe</span></div>
+  </div>
+
+  <div class="layout">
+    <div class="panel board">
+      <div class="panel-head"><span>Fechamento · <span id="mes"></span></span><span>Clique em um cliente</span></div>
+      <ul class="clients" id="clients"></ul>
+    </div>
+
+    <div class="side">
+      <div class="phone">
+        <div class="phone-top">
+          <Seal size={32} />
+          <div class="who"><strong data-escritorio>Contábil Exemplo</strong><span id="chat-with">conversa com —</span></div>
+        </div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lower">
+    <div class="panel">
+      <div class="panel-head"><span>Registro de atividade</span><span id="log-count">0 eventos</span></div>
+      <div class="panel-body">
+        <p class="log-empty" id="log-empty">Execute a primeira etapa da régua para ver o assistente trabalhando.</p>
+        <ol class="log" id="log"></ol>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><span>Teste com um arquivo seu</span><span>fica no seu navegador</span></div>
+      <div class="panel-body upload">
+        <label class="sr-only" for="up-client">Enviar como</label>
+        <select class="input-dark" id="up-client"></select>
+        <label class="drop" for="up-file" id="drop">
+          <input type="file" id="up-file" multiple accept=".pdf,.xml,.jpg,.jpeg,.png,.ofx,.csv,.xlsx,.txt" />
+          <span class="serif">Solte um arquivo aqui</span>
+          <span class="muted small">ou clique para escolher. Experimente um XML de NF-e: os dados são lidos de verdade.</span>
+        </label>
+        <button class="btn btn--ghost" id="sample" type="button">Usar uma NF-e de exemplo (fictícia)</button>
+        <p class="muted small">O arquivo não é enviado a nenhum servidor: a leitura acontece só no seu navegador.</p>
+        <div id="nota" class="nota" hidden></div>
+      </div>
+    </div>
+  </div>
+</DemoLayout>
+
+<script>
+  import { initColeta } from '../../scripts/coleta';
+  initColeta();
+</script>
+
+<style>
+  .toolbar {
+    justify-content: space-between;
+  }
+  .regua {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .regua li {
+    font-size: 0.82rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--line-on-ink);
+    border-radius: 2px;
+    color: var(--muted-on-ink);
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .regua li .mono {
+    color: var(--lacre-claro);
+  }
+  .regua li[data-status='done'] {
+    color: var(--paper);
+    border-color: rgba(127, 174, 146, 0.45);
+  }
+  .regua li[data-status='done'] .mono {
+    color: var(--verde-claro);
+  }
+  .regua li[data-status='current'] {
+    color: var(--paper);
+    border-color: var(--lacre-claro);
+  }
+  .actions {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+  .side {
+    display: flex;
+  }
+  .side .phone {
+    flex: 1;
+    height: 36rem;
+  }
+  .clients {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .clients :global(li) {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) 2fr;
+    gap: 0.75rem 1rem;
+    align-items: center;
+    padding: 0.8rem 1.1rem;
+    border-bottom: 1px solid var(--line-on-ink);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .clients :global(li:hover),
+  .clients :global(li[aria-selected='true']) {
+    background: rgba(239, 235, 227, 0.04);
+  }
+  .clients :global(li[aria-selected='true']) {
+    box-shadow: inset 2px 0 0 var(--lacre-claro);
+  }
+  .clients :global(.nm) {
+    display: grid;
+    line-height: 1.25;
+  }
+  .clients :global(.nm strong) {
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .clients :global(.nm span) {
+    font-size: 0.75rem;
+    color: var(--muted-on-ink);
+  }
+  .clients :global(.chips) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .clients :global(li.full .nm strong::after) {
+    content: ' ✓';
+    color: var(--verde-claro);
+  }
+  .lower {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .upload {
+    display: grid;
+    gap: 0.8rem;
+  }
+  .drop {
+    display: grid;
+    gap: 0.35rem;
+    place-items: center;
+    text-align: center;
+    padding: 1.4rem 1rem;
+    border: 1px dashed var(--line-on-ink);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+  }
+  .drop:hover,
+  .drop.over {
+    border-color: var(--lacre-claro);
+    background: rgba(215, 90, 64, 0.05);
+  }
+  .drop input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  .drop .serif {
+    font-size: 1.5rem;
+  }
+  .drop:focus-within {
+    outline: 2px solid var(--lacre-claro);
+    outline-offset: 3px;
+  }
+  .small {
+    font-size: 0.8rem;
+  }
+  .nota {
+    border: 1px solid rgba(127, 174, 146, 0.4);
+    border-radius: var(--radius);
+    padding: 0.9rem;
+    font-size: 0.85rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .nota :global(dl) {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 0.8rem;
+  }
+  .nota :global(dt) {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted-on-ink);
+    text-transform: uppercase;
+    padding-top: 0.15rem;
+  }
+  .nota :global(dd) {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 960px) {
+    .layout,
+    .lower {
+      grid-template-columns: 1fr;
+    }
+    .side .phone {
+      height: 30rem;
+    }
+    .clients :global(li) {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

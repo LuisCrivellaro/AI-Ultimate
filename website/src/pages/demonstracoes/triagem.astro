@@ -1,0 +1,247 @@
+---
+import DemoLayout from '../../components/DemoLayout.astro';
+import '../../styles/demo.css';
+---
+<DemoLayout
+  slug="triagem"
+  cenario="Segunda-feira, 8h. O WhatsApp do escritório acumulou mensagens do fim de semana: notificação fiscal, admissão, pedido de certidão, dúvida sobre a Reforma, um possível cliente novo. Hoje alguém lê tudo e repassa no grupo interno."
+  como={[
+    'Cada mensagem é lida assim que chega e recebe setor, urgência, assunto e responsável.',
+    'Um resumo de uma linha preserva o essencial: valores, datas e o que o cliente pede.',
+    'O quadro mostra a fila de cada setor, com as urgências no topo.',
+    'Um resumo diário vai para o sócio com volume, gargalos e prioridades.',
+  ]}
+  real={[
+    'A classificação e o resumo são feitos por um modelo de IA treinado com as categorias e os nomes da equipe do escritório. Nesta demo, a classificação usa regras de palavras-chave.',
+    'A fila pode ser um painel próprio, um quadro no sistema de gestão do escritório ou mensagens para cada responsável.',
+    'Métricas mensais: volume por setor, tempo de primeira resposta e pendências.',
+  ]}
+>
+  <div class="toolbar">
+    <button class="btn btn--lacre" id="processar" type="button">Processar a fila da manhã <span class="arrow" aria-hidden="true">→</span></button>
+    <button class="btn btn--ghost" id="reiniciar" type="button">Reiniciar</button>
+  </div>
+
+  <div class="metrics" aria-live="polite">
+    <div class="metric"><span class="v" id="m-count">0</span><span class="k">Mensagens triadas</span></div>
+    <div class="metric"><span class="v" id="m-alta">0</span><span class="k">Urgentes</span></div>
+    <div class="metric"><span class="v" id="m-setores">0</span><span class="k">Setores acionados</span></div>
+    <div class="metric"><span class="v" id="m-tempo">—</span><span class="k">Tempo por mensagem</span></div>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <div class="panel-head"><span>Caixa de entrada · WhatsApp</span><span>12 mensagens</span></div>
+      <ol class="caixa" id="caixa"></ol>
+    </div>
+    <div class="stack">
+      <div class="panel">
+        <div class="panel-head"><span>Fila por setor</span><span>urgências no topo</span></div>
+        <div class="quadro" id="quadro"></div>
+      </div>
+      <div class="panel resumo-panel">
+        <div class="panel-head"><span>Resumo do dia para o sócio</span></div>
+        <div class="panel-body resumo" id="resumo" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel teste">
+    <div class="panel-head"><span>Teste com uma mensagem sua</span></div>
+    <div class="panel-body teste-grid">
+      <form id="teste-form" class="teste-f">
+        <label class="sr-only" for="teste-txt">Mensagem de um cliente</label>
+        <textarea id="teste-txt" class="input-dark" rows="4" maxlength="600" placeholder="Ex.: Recebi uma intimação da prefeitura sobre ISS e o prazo é sexta. O que faço?"></textarea>
+        <button class="btn btn--ghost" type="submit">Classificar</button>
+      </form>
+      <div id="teste-out" class="teste-out"><p class="muted">O resultado aparece aqui.</p></div>
+    </div>
+  </div>
+</DemoLayout>
+
+<script>
+  import { initTriagem } from '../../scripts/triagem';
+  initTriagem();
+</script>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: 1.25rem;
+  }
+  .stack {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+  .caixa {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 46rem;
+    overflow-y: auto;
+  }
+  .caixa :global(li) {
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid var(--line-on-ink);
+    display: grid;
+    gap: 0.4rem;
+    transition: background 0.3s;
+  }
+  .caixa :global(li.lendo) {
+    background: rgba(215, 90, 64, 0.08);
+  }
+  .caixa :global(li.feito) {
+    background: rgba(239, 235, 227, 0.02);
+  }
+  .caixa :global(.top) {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.85rem;
+  }
+  .caixa :global(.top strong) {
+    font-weight: 600;
+  }
+  .caixa :global(time) {
+    color: var(--muted-on-ink);
+  }
+  .caixa :global(.txt) {
+    font-size: 0.88rem;
+    color: var(--muted-on-ink);
+    line-height: 1.45;
+  }
+  .caixa :global(.tags) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+  }
+  .caixa :global(.tags .stamp) {
+    font-size: 0.6rem;
+    padding: 0.2rem 0.4rem;
+  }
+  .caixa :global(.resp) {
+    color: var(--muted-on-ink);
+  }
+  .quadro {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: 0;
+  }
+  .quadro :global(.col) {
+    border-right: 1px solid var(--line-on-ink);
+    border-bottom: 1px solid var(--line-on-ink);
+    padding: 0.8rem;
+    display: grid;
+    gap: 0.55rem;
+    align-content: start;
+    min-height: 9rem;
+  }
+  .quadro :global(header) {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-on-ink);
+  }
+  .quadro :global(.n) {
+    color: var(--paper);
+  }
+  .quadro :global(.vazio) {
+    color: var(--muted-on-ink);
+  }
+  .quadro :global(.card) {
+    border: 1px solid var(--line-on-ink);
+    border-left: 3px solid var(--verde-claro);
+    border-radius: 3px;
+    padding: 0.55rem 0.6rem;
+    display: grid;
+    gap: 0.25rem;
+    animation: rise 0.35s var(--ease) both;
+  }
+  .quadro :global(.card.u-alta) {
+    border-left-color: var(--lacre-claro);
+  }
+  .quadro :global(.card.u-media) {
+    border-left-color: var(--ambar-claro);
+  }
+  .quadro :global(.assunto) {
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .quadro :global(.res) {
+    font-size: 0.8rem;
+    color: var(--muted-on-ink);
+    line-height: 1.4;
+  }
+  .quadro :global(.meta) {
+    font-size: 0.6rem;
+    color: var(--muted-on-ink);
+  }
+  .resumo {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .resumo :global(.big) {
+    font-size: 1.9rem;
+    line-height: 1.1;
+  }
+  .resumo :global(.label) {
+    text-transform: uppercase;
+    color: var(--lacre-claro);
+    margin-top: 0.4rem;
+  }
+  .resumo :global(ol) {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+  .resumo :global(.small) {
+    font-size: 0.8rem;
+  }
+  .teste {
+    margin-top: 1.25rem;
+  }
+  .teste-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .teste-f {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+  }
+  .teste-out :global(dl) {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 0.45rem 1rem;
+    font-size: 0.9rem;
+  }
+  .teste-out :global(dt) {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-on-ink);
+    padding-top: 0.2rem;
+  }
+  .teste-out :global(dd) {
+    margin: 0;
+  }
+  @media (max-width: 960px) {
+    .layout,
+    .teste-grid {
+      grid-template-columns: 1fr;
+    }
+    .caixa {
+      max-height: 26rem;
+    }
+  }
+</style>

@@ -1,0 +1,7 @@
+# Variáveis do formulário (Cloudflare Pages Function). Copie para .dev.vars para testar localmente.
+# Em produção, cadastre-as em Cloudflare Pages > Settings > Variables and Secrets.
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=
+CONTACT_FROM_EMAIL=site@sinete.ia.br
+# Em ambiente local, registra o envio no terminal em vez de mandar e-mail:
+CONTACT_DEV_LOG=1

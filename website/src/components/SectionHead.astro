@@ -1,0 +1,22 @@
+---
+interface Props {
+  sec: string;
+  label: string;
+  title?: string;
+  class?: string;
+}
+const { sec, label, class: cls = '' } = Astro.props;
+---
+<header class:list={['section-head', cls]}>
+  <p class="eyebrow"><span class="sec">§ {sec}</span><span>{label}</span></p>
+  <h2 class="h2"><slot /></h2>
+</header>
+
+<style>
+  .section-head {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 52rem;
+    margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+</style>

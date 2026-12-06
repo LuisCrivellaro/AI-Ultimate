@@ -1,0 +1,183 @@
+---
+import Base from '../layouts/Base.astro';
+import DemoNotice from './DemoNotice.astro';
+import { demos } from '../data/site';
+
+interface Props {
+  slug: 'coleta' | 'atendimento' | 'triagem';
+  cenario: string;
+  como: string[];
+  real: string[];
+}
+const { slug, cenario, como, real } = Astro.props;
+const demo = demos.find((d) => d.slug === slug)!;
+const idx = demos.findIndex((d) => d.slug === slug);
+const next = demos[(idx + 1) % demos.length];
+---
+<Base title={`Demonstração: ${demo.titulo}`} description={demo.resumo}>
+  <section class="demo-hero">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Você está em">
+        <a href="/demonstracoes/">Demonstrações</a><span aria-hidden="true">/</span><span>{demo.numero}</span>
+      </nav>
+      <div class="head">
+        <div>
+          <p class="eyebrow"><span class="sec">Demo {demo.numero}</span><span>Escritório: <strong data-escritorio>Contábil Exemplo</strong></span></p>
+          <h1 class="h1">{demo.titulo}</h1>
+        </div>
+        <p class="lead muted">{demo.resumo}</p>
+      </div>
+      <DemoNotice />
+    </div>
+  </section>
+
+  <section class="demo-stage">
+    <div class="wrap">
+      <slot />
+    </div>
+  </section>
+
+  <section class="section paper demo-explain">
+    <div class="wrap explain-grid">
+      <div>
+        <p class="eyebrow"><span class="sec">Cenário</span></p>
+        <p class="lead">{cenario}</p>
+      </div>
+      <div>
+        <p class="eyebrow"><span class="sec">Como funciona</span></p>
+        <ol class="clauses">
+          {como.map((c) => <li><p>{c}</p></li>)}
+        </ol>
+      </div>
+      <div>
+        <p class="eyebrow"><span class="sec">Na implantação real</span></p>
+        <ul class="real">
+          {real.map((r) => <li>{r}</li>)}
+        </ul>
+        <p class="benefit"><span class="stamp stamp--verde">Benefício</span> {demo.beneficio}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-next">
+    <div class="wrap next-grid">
+      <a class="next-card" href={`/demonstracoes/${next.slug}/`} data-keep-query>
+        <span class="mono">Próxima demonstração · {next.numero}</span>
+        <span class="serif t">{next.titulo} <span aria-hidden="true">→</span></span>
+      </a>
+      <div class="next-cta">
+        <p>Quer ver isso com os documentos e as perguntas do seu escritório?</p>
+        <a class="btn btn--lacre" href="/contato/">Agendar conversa <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { applyOfficeName } from '../scripts/office';
+  applyOfficeName();
+</script>
+
+<style>
+  .demo-hero {
+    padding-block: 2.5rem 2rem;
+    border-bottom: 1px solid var(--line-on-ink);
+  }
+  .crumbs {
+    display: flex;
+    gap: 0.6rem;
+    color: var(--muted-on-ink);
+    text-transform: uppercase;
+    margin-bottom: 1.6rem;
+  }
+  .crumbs a {
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--paper);
+  }
+  .head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 4rem;
+    align-items: end;
+    margin-bottom: 1.8rem;
+  }
+  .head .eyebrow {
+    margin-bottom: 1rem;
+  }
+  .head .eyebrow strong {
+    color: var(--paper);
+    font-weight: 500;
+  }
+  .demo-stage {
+    padding-block: 2.5rem 4rem;
+    background:
+      linear-gradient(to right, var(--line-on-ink) 1px, transparent 1px) 0 0 / calc(100% / 12) 100%,
+      var(--ink);
+  }
+  .explain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 3rem;
+  }
+  .explain-grid .eyebrow {
+    margin-bottom: 1.2rem;
+  }
+  .clauses > li {
+    padding-block: 1rem;
+    grid-template-columns: 2.5rem 1fr;
+  }
+  .real {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .benefit {
+    margin-top: 1.8rem;
+    display: grid;
+    gap: 0.6rem;
+    justify-items: start;
+  }
+  .demo-next {
+    padding-block: 3.5rem;
+  }
+  .next-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .next-card {
+    display: grid;
+    gap: 0.6rem;
+    text-decoration: none;
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--line-on-ink);
+    border-bottom: 1px solid var(--line-on-ink);
+  }
+  .next-card .mono {
+    color: var(--muted-on-ink);
+    text-transform: uppercase;
+  }
+  .next-card .t {
+    font-size: 2.2rem;
+    line-height: 1.05;
+  }
+  .next-card:hover .t {
+    color: var(--lacre-claro);
+  }
+  .next-cta {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  @media (max-width: 960px) {
+    .head,
+    .explain-grid,
+    .next-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact } from '../data/site';
+---
+<Base title="Privacidade" description="Como a Sinete trata os dados enviados pelo site.">
+  <section class="section paper">
+    <div class="wrap doc">
+      <p class="eyebrow"><span class="sec">Política de privacidade</span><span>site sinete</span></p>
+      <h1 class="h1">Privacidade</h1>
+      <p class="muted">Versão inicial. Este texto deve ser revisado por um profissional jurídico antes da publicação do site.</p>
+
+      <h2 class="h3">Quais dados coletamos</h2>
+      <p>Pelo formulário de contato: nome, nome do escritório, e-mail, WhatsApp (opcional), faixa de empresas atendidas, assunto e mensagem. O site não usa cookies de rastreamento nem ferramentas de publicidade.</p>
+
+      <h2 class="h3">Para que usamos</h2>
+      <p>Exclusivamente para responder ao seu contato e, se você quiser, agendar uma conversa. A base legal é o seu consentimento (LGPD, art. 7º, I), que pode ser revogado a qualquer momento.</p>
+
+      <h2 class="h3">Compartilhamento</h2>
+      <p>Os dados são transmitidos por um provedor de e-mail transacional apenas para chegar à nossa caixa de entrada. Não vendemos nem compartilhamos dados com terceiros para outras finalidades.</p>
+
+      <h2 class="h3">Por quanto tempo guardamos</h2>
+      <p>Enquanto houver uma conversa comercial em andamento e, depois disso, por até 12 meses, salvo se você pedir a exclusão antes.</p>
+
+      <h2 class="h3">Seus direitos</h2>
+      <p>Você pode pedir acesso, correção ou exclusão dos seus dados {contact.email ? <>pelo e-mail <a href={`mailto:${contact.email}`}>{contact.email}</a></> : <>pelo <a href="/contato/">formulário de contato</a></>}.</p>
+
+      <h2 class="h3">Demonstrações</h2>
+      <p>As demonstrações do site funcionam inteiramente no seu navegador. Arquivos e mensagens que você usar nelas não são enviados a nenhum servidor.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .doc {
+    max-width: 46rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .doc .h1 {
+    margin-bottom: 0.5rem;
+  }
+  .h3 {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin-top: 1.5rem;
+    letter-spacing: 0;
+  }
+</style>

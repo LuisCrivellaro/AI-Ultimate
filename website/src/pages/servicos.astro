@@ -1,0 +1,237 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+
+const modulos = [
+  {
+    n: '01',
+    t: 'Coleta de Documentos',
+    problema: 'A equipe cobra extrato, nota e folha de ponto cliente por cliente, todo mês. O fechamento espera o último arquivo.',
+    entrega: [
+      'Lista de documentos por cliente (por regime, atividade e porte)',
+      'Régua automática: lembrete inicial, segundo lembrete, último aviso e tarefa para a equipe',
+      'Recebimento pelo WhatsApp oficial, com identificação do tipo de arquivo',
+      'Leitura de XML de NF-e e CT-e; PDF e foto lidos por IA',
+      'Painel de pendências do mês e registro de tudo que chegou',
+    ],
+    demo: 'coleta',
+  },
+  {
+    n: '02',
+    t: 'Atendente de 1º nível',
+    problema: '"Enviou minha guia?", "qual o prazo?", "o que falta?". Perguntas simples que interrompem quem deveria estar apurando.',
+    entrega: [
+      'Base de respostas escrita por nós e aprovada pelo escritório',
+      'Envio de guias e boletos já gerados pela equipe',
+      'Consulta de prazos e pendências do próprio cliente',
+      'Encaminhamento com resumo quando a pergunta sai da base ou é técnica',
+      'Atendimento fora do horário, com fila para a manhã seguinte',
+    ],
+    demo: 'atendimento',
+  },
+  {
+    n: '03',
+    t: 'Triagem e Resumo',
+    problema: 'Mensagens chegam num número só (ou em vários celulares) e alguém precisa ler, entender e repassar.',
+    entrega: [
+      'Classificação por setor: fiscal, DP, contábil, societário, financeiro, comercial',
+      'Urgência e responsável definidos automaticamente',
+      'Resumo de uma linha com valores e datas',
+      'Fila por setor e resumo diário para o sócio',
+      'Relatório mensal de volume e tempo de resposta',
+    ],
+    demo: 'triagem',
+  },
+];
+
+const planos = [
+  { nome: 'Essencial', para: 'até 300 empresas clientes', inclui: 'Coleta de Documentos + Atendente de 1º nível', impl: 'R$ 4.900', mensal: 'R$ 1.190' },
+  { nome: 'Profissional', para: 'até 1.000 empresas clientes', inclui: 'Os três módulos + relatório mensal + 2 h/mês de ajustes', impl: 'R$ 8.900', mensal: 'R$ 2.190' },
+  { nome: 'Sob medida', para: 'mais de 1.000 clientes ou integração com sistema contábil', inclui: 'Escopo próprio', impl: 'a partir de R$ 14.900', mensal: 'a partir de R$ 3.490' },
+];
+---
+<Base title="Serviços" description="Coleta de documentos, atendimento de rotina e triagem por setor com IA no WhatsApp oficial do escritório contábil. Implantação em cerca de 10 dias úteis.">
+  <section class="intro">
+    <div class="wrap">
+      <p class="eyebrow rise"><span class="sec">Serviços</span><span>Central de Atendimento e Documentos</span></p>
+      <h1 class="h1 rise" style="--d:1">Não vendemos "inteligência artificial". <em>Vendemos o mês fechado no prazo, com a mesma equipe.</em></h1>
+    </div>
+  </section>
+
+  {modulos.map((m, i) => (
+    <section class:list={['section', 'mod', { paper: i % 2 === 0 }]} id={m.demo}>
+      <div class="wrap mod-grid">
+        <div>
+          <p class="eyebrow"><span class="sec">Módulo {m.n}</span></p>
+          <h2 class="h2">{m.t}</h2>
+        </div>
+        <div class="mod-body">
+          <p class="eyebrow">O problema</p>
+          <p class="lead">{m.problema}</p>
+          <p class="eyebrow">O que entregamos</p>
+          <ul class="list">
+            {m.entrega.map((e) => <li>{e}</li>)}
+          </ul>
+          <a class="link-arrow" href={`/demonstracoes/${m.demo}/`}>Ver a demonstração <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section" id="planos">
+    <div class="wrap">
+      <SectionHead sec="04" label="Investimento">Implantação + mensalidade. <em>Sem surpresa.</em></SectionHead>
+      <div class="table" role="table" aria-label="Planos">
+        <div class="tr th" role="row">
+          <span role="columnheader">Plano</span><span role="columnheader">Para quem</span><span role="columnheader">Inclui</span><span role="columnheader">Implantação</span><span role="columnheader">Mensal</span>
+        </div>
+        {planos.map((p) => (
+          <div class="tr" role="row">
+            <span role="cell" class="serif pn">{p.nome}</span>
+            <span role="cell" class="muted">{p.para}</span>
+            <span role="cell">{p.inclui}</span>
+            <span role="cell" class="mono v" data-label="Implantação">{p.impl}</span>
+            <span role="cell" class="mono v" data-label="Mensal">{p.mensal}</span>
+          </div>
+        ))}
+      </div>
+      <ul class="notes muted">
+        <li>A mensalidade inclui hospedagem, monitoramento, suporte em horário comercial e atualização da base.</li>
+        <li>Franquia de uso inclusa: até 3 lembretes por empresa-cliente/mês e o consumo de IA do volume do plano. O excedente é repassado a custo + 10%, com relatório.</li>
+        <li>Pagamento da implantação: 50% na assinatura e 50% na entrada em operação. Contrato mínimo de 6 meses.</li>
+        <li>Valores de referência em 2026; a proposta final depende do diagnóstico.</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn btn--lacre" href="/diagnostico/">Começar pelo piloto de 30 dias <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="/contato/">Falar com a Sinete</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="wrap mod-grid">
+      <div>
+        <p class="eyebrow"><span class="sec">§ 05</span><span>Limites claros</span></p>
+        <h2 class="h2">O que <em>não</em> fazemos.</h2>
+      </div>
+      <ol class="clauses">
+        <li><p>Não damos orientação tributária, contábil ou jurídica: o assistente só repete o que o escritório aprovou.</p></li>
+        <li><p>Não geramos guias nem fazemos apurações. Enviamos as que a equipe já gerou.</p></li>
+        <li><p>Não usamos WhatsApp não oficial nem números pessoais.</p></li>
+        <li><p>Não fazemos disparos de marketing em massa.</p></li>
+        <li><p>Não substituímos o sistema contábil do escritório; nos integramos a ele quando há API.</p></li>
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-block: 3.5rem 4.5rem;
+  }
+  .intro .h1 {
+    max-width: 22ch;
+    margin-top: 1.5rem;
+  }
+  .mod-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 3rem;
+  }
+  .mod-grid .eyebrow {
+    margin-bottom: 1rem;
+  }
+  .mod-body {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  .mod-body .eyebrow {
+    margin: 1rem 0 0;
+  }
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: 100%;
+  }
+  .list li {
+    padding: 0.75rem 0 0.75rem 1.6rem;
+    border-top: 1px solid var(--line-on-ink);
+    position: relative;
+  }
+  .paper .list li {
+    border-top-color: var(--line-on-paper);
+  }
+  .list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--verde-claro);
+  }
+  .paper .list li::before {
+    color: var(--verde);
+  }
+  .table {
+    border-top: 1px solid var(--paper);
+  }
+  .tr {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1.6fr 1fr 1fr;
+    gap: 1.5rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--line-on-ink);
+    align-items: baseline;
+  }
+  .th {
+    font-family: var(--mono);
+    font-size: var(--fs-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted-on-ink);
+    padding-block: 0.9rem;
+  }
+  .pn {
+    font-size: 1.8rem;
+  }
+  .v {
+    font-size: 0.9rem;
+  }
+  .notes {
+    margin: 2rem 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.5rem;
+    font-size: var(--fs-small);
+    max-width: 52rem;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  @media (max-width: 860px) {
+    .mod-grid {
+      grid-template-columns: 1fr;
+    }
+    .th {
+      display: none;
+    }
+    .tr {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem 1rem;
+    }
+    .tr > :nth-child(-n + 3) {
+      grid-column: 1 / -1;
+    }
+    .tr [data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted-on-ink);
+      margin: 0.6rem 0 0.2rem;
+    }
+  }
+</style>

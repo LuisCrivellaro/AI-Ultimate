@@ -1,0 +1,22 @@
+---
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<p class:list={['demo-notice', { compact }]} role="note">
+  <span class="stamp stamp--ambar">Demonstração</span>
+  <span>Dados <strong>fictícios</strong>. Nenhum sistema real está conectado{compact ? '.' : ': empresas, pessoas, valores e arquivos foram criados para ilustrar o funcionamento.'}</span>
+</p>
+
+<style>
+  .demo-notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--fs-small);
+    color: var(--muted-on-ink);
+  }
+  :global(.paper) .demo-notice {
+    color: var(--muted-on-paper);
+  }
+</style>

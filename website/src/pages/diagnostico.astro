@@ -1,0 +1,203 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+
+const faq = [
+  ['Quanto tempo do escritório o piloto consome?', 'Cerca de 3 horas no total: 1 hora de diagnóstico, a revisão da base de respostas e uma conversa de acompanhamento. O restante é com a gente.'],
+  ['Precisa trocar o número do WhatsApp?', 'Não necessariamente. Configuramos a API oficial da Meta no número que fizer mais sentido; em alguns casos recomendamos um número dedicado para a operação. Isso é decidido no diagnóstico.'],
+  ['E se meus clientes não gostarem?', 'O piloto roda com até 50 clientes escolhidos por vocês. Se algo não funcionar bem, ajustamos ou desligamos sem afetar os demais.'],
+  ['O que acontece com os dados?', 'Assinamos um acordo de operador de dados (LGPD). Guardamos o mínimo necessário, com registro de acesso, e apagamos ao fim do contrato.'],
+  ['Se não gostarmos, perdemos o valor?', 'O valor do piloto remunera o trabalho de configuração. Se vocês seguirem com um plano em até 15 dias após o piloto, ele é 100% abatido da implantação.'],
+  ['Funciona com o sistema que usamos?', 'O piloto funciona de forma independente. Integrações com o sistema contábil (quando ele oferece API) entram no plano Sob medida.'],
+];
+---
+<Base title="Piloto Fundador" description="Teste a coleta automática de documentos com 50 clientes do seu escritório por 30 dias. Valor abatido da implantação.">
+  <section class="hero-p">
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="eyebrow rise"><span class="sec">Piloto Fundador</span><span>vagas para 3 escritórios</span></p>
+        <h1 class="h1 rise" style="--d:1">30 dias. 50 clientes. <em>Um mês de documentos chegando sozinhos.</em></h1>
+        <p class="lead muted rise" style="--d:2">Antes de qualquer contrato longo, colocamos a Coleta de Documentos para rodar com um grupo de clientes do seu escritório e medimos o resultado junto com vocês.</p>
+        <div class="rise" style="--d:3"><a class="btn btn--lacre" href="/contato/?assunto=piloto">Quero conversar sobre o piloto <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <aside class="ticket rise" style="--d:3" aria-label="Resumo do piloto">
+        <p class="mono h">Piloto Fundador · condições</p>
+        <dl>
+          <div><dt>Duração</dt><dd>30 dias</dd></div>
+          <div><dt>Escopo</dt><dd>Coleta de Documentos para até 50 empresas clientes</dd></div>
+          <div><dt>Investimento</dt><dd>R$ 1.900, 100% abatido da implantação se seguirem em até 15 dias</dd></div>
+          <div><dt>Do escritório</dt><dd>≈ 3 horas no total</dd></div>
+          <div><dt>Meta</dt><dd>combinada antes de começar e medida no fim</dd></div>
+        </dl>
+        <p class="mono foot">Escritórios fundadores também têm 40% de desconto na implantação e mensalidade travada por 12 meses, em troca de um caso real publicado com a aprovação de vocês.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="wrap">
+      <SectionHead sec="01" label="Como o piloto funciona">Medido do primeiro ao <em>último dia.</em></SectionHead>
+      <ol class="clauses two">
+        <li><div><h3>Diagnóstico (1 hora)</h3><p class="muted">Entendemos o fechamento de vocês: quais documentos, quais clientes, quanto tempo a equipe gasta cobrando hoje. Esse número vira a linha de base.</p></div></li>
+        <li><div><h3>Configuração (até 7 dias)</h3><p class="muted">WhatsApp oficial, lista de documentos por cliente, mensagens da régua revisadas por vocês.</p></div></li>
+        <li><div><h3>Operação (30 dias)</h3><p class="muted">A régua roda com os 50 clientes. Vocês acompanham no painel e recebem um resumo semanal.</p></div></li>
+        <li><div><h3>Resultado</h3><p class="muted">Reunião final com os números: documentos recebidos no prazo, mensagens que a equipe deixou de mandar, pendências. Vocês decidem com dados.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead sec="02" label="Faz sentido para vocês?">O piloto é para escritórios que…</SectionHead>
+      <ul class="fit">
+        <li>atendem entre 150 e 1.500 empresas;</li>
+        <li>usam o WhatsApp como canal principal com clientes;</li>
+        <li>sentem que a equipe gasta horas cobrando documentos;</li>
+        <li>querem chegar à transição da Reforma Tributária com a rotina organizada.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="wrap">
+      <SectionHead sec="03" label="Perguntas frequentes">Antes de conversar.</SectionHead>
+      <div class="faq">
+        {faq.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p class="muted">{a}</p>
+          </details>
+        ))}
+      </div>
+      <div class="end">
+        <a class="btn btn--lacre" href="/contato/?assunto=piloto">Agendar a conversa de 20 minutos <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-p {
+    padding-block: 3.5rem 5rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .copy {
+    display: grid;
+    gap: 1.6rem;
+  }
+  .ticket {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 1.8rem;
+    border-radius: var(--radius);
+    position: relative;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7);
+    background-image:
+      radial-gradient(circle at 0 50%, var(--ink) 0.7rem, transparent 0.72rem),
+      radial-gradient(circle at 100% 50%, var(--ink) 0.7rem, transparent 0.72rem);
+  }
+  .ticket .h {
+    text-transform: uppercase;
+    color: var(--lacre);
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed var(--line-on-paper);
+  }
+  .ticket dl {
+    margin: 0;
+  }
+  .ticket dl > div {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line-on-paper);
+  }
+  .ticket dt {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted-on-paper);
+    padding-top: 0.15rem;
+  }
+  .ticket dd {
+    margin: 0;
+    font-weight: 500;
+  }
+  .ticket .foot {
+    margin-top: 1rem;
+    color: var(--muted-on-paper);
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+  }
+  .two h3 {
+    margin-bottom: 0.4rem;
+  }
+  .fit {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    max-width: 50rem;
+  }
+  .fit li {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+    line-height: 1.2;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--line-on-ink);
+  }
+  .faq {
+    max-width: 52rem;
+    border-top: 1px solid var(--line-on-paper);
+  }
+  details {
+    border-bottom: 1px solid var(--line-on-paper);
+    padding: 1.2rem 0;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.05rem;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    font-family: var(--mono);
+    color: var(--lacre);
+    transition: transform 0.25s var(--ease);
+  }
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  details p {
+    margin-top: 0.8rem;
+    max-width: 44rem;
+  }
+  .end {
+    margin-top: 3rem;
+  }
+  @media (max-width: 860px) {
+    .grid,
+    .two {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

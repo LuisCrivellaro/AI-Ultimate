@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import Seal from '../components/Seal.astro';
+import SectionHead from '../components/SectionHead.astro';
+---
+<Base title="Sobre" description="A Sinete é uma agência brasileira de automação com IA focada em escritórios contábeis. Conheça o posicionamento, a metodologia e os princípios de trabalho.">
+  <section class="intro">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow rise"><span class="sec">Sobre</span><span>a Sinete</span></p>
+        <h1 class="h1 rise" style="--d:1">O nome vem do selo que <em>autentica um documento.</em></h1>
+      </div>
+      <div class="rise side" style="--d:2">
+        <Seal size={120} />
+        <p class="lead muted">Sinete é o carimbo usado para fechar e autenticar documentos com lacre. É a prova de que algo foi conferido e não foi violado. É o padrão que buscamos para cada automação que colocamos no ar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="wrap">
+      <SectionHead sec="01" label="Posicionamento">Uma agência pequena, <em>especializada de propósito.</em></SectionHead>
+      <div class="cols">
+        <p class="lead">A Sinete é uma agência brasileira de automação com IA que começou por um único tipo de cliente: escritórios contábeis. Eles têm uma rotina mensal intensa, repetitiva e cheia de documentos, e quase sempre uma equipe menor do que a carteira pede.</p>
+        <p class="lead">Escolhemos ser especialistas em vez de "fazer IA para qualquer empresa". Assim a régua de cobrança, as categorias de triagem e o vocabulário já chegam prontos, e a implantação leva dias, não meses.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead sec="02" label="Metodologia">Quatro etapas, <em>sempre as mesmas.</em></SectionHead>
+      <ol class="clauses method">
+        <li><div><h3>Medir antes</h3><p class="muted">Todo projeto começa com uma linha de base: quantas horas, quantas mensagens, quantos documentos atrasados. Sem número de partida, não há resultado para mostrar.</p></div></li>
+        <li><div><h3>Escrever com o escritório</h3><p class="muted">A base de respostas e as mensagens da régua são escritas por nós e aprovadas por vocês. O assistente fala como o escritório fala.</p></div></li>
+        <li><div><h3>Ligar aos poucos</h3><p class="muted">Primeiro com a equipe interna, depois com um grupo pequeno de clientes, só então com todos.</p></div></li>
+        <li><div><h3>Acompanhar todo mês</h3><p class="muted">Relatório mensal, ajustes contínuos e revisão periódica da base. Automação que ninguém acompanha estraga.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="wrap">
+      <SectionHead sec="03" label="Princípios">O que não negociamos.</SectionHead>
+      <dl class="principles">
+        <div><dt>Verdade nos números</dt><dd>Não publicamos resultado, depoimento ou cliente que não exista. Os primeiros casos serão construídos com escritórios fundadores, com números medidos e aprovados por eles.</dd></div>
+        <div><dt>Nada de improviso</dt><dd>A IA responde o que foi aprovado. O que exige julgamento técnico é sempre de uma pessoa.</dd></div>
+        <div><dt>Ferramentas oficiais</dt><dd>WhatsApp pela API oficial da Meta. Nada que arrisque o número do escritório.</dd></div>
+        <div><dt>Dados com cuidado</dt><dd>LGPD no contrato: operador de dados, retenção mínima, registro de acesso e exclusão no encerramento.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap end">
+      <h2 class="h2">Vamos conversar sobre o <em>fechamento do seu escritório?</em></h2>
+      <a class="btn btn--lacre" href="/contato/">Agendar conversa <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-block: 3.5rem 5rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: end;
+  }
+  .grid .eyebrow {
+    margin-bottom: 1.5rem;
+  }
+  .side {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  .method {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+  }
+  .method h3 {
+    margin-bottom: 0.4rem;
+  }
+  .principles {
+    margin: 0;
+  }
+  .principles > div {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    gap: 2rem;
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--line-on-paper);
+  }
+  .principles dt {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    line-height: 1.1;
+  }
+  .principles dd {
+    margin: 0;
+    color: var(--muted-on-paper);
+  }
+  .end {
+    display: grid;
+    gap: 2rem;
+    justify-items: start;
+  }
+  @media (max-width: 860px) {
+    .grid,
+    .cols,
+    .method,
+    .principles > div {
+      grid-template-columns: 1fr;
+    }
+    .principles > div {
+      gap: 0.5rem;
+    }
+  }
+</style>

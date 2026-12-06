@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import DemoNotice from '../../components/DemoNotice.astro';
+import { demos } from '../../data/site';
+---
+<Base title="Demonstrações" description="Três demonstrações interativas de automação com IA para escritórios contábeis: coleta de documentos, atendimento de rotina e triagem por setor.">
+  <section class="intro">
+    <div class="wrap">
+      <p class="eyebrow rise"><span class="sec">Demonstrações</span><span>interativas</span></p>
+      <h1 class="h1 rise" style="--d:1">Veja o assistente trabalhando <em>antes de qualquer reunião.</em></h1>
+      <p class="lead muted rise" style="--d:2">Cada demonstração simula um pedaço da rotina de um escritório contábil. Clique, envie arquivos, faça perguntas. Nada aqui está ligado a um sistema real.</p>
+      <div class="rise" style="--d:3"><DemoNotice /></div>
+    </div>
+  </section>
+
+  <section class="list">
+    <div class="wrap">
+      {demos.map((d) => (
+        <a class="row reveal" href={`/demonstracoes/${d.slug}/`} data-keep-query>
+          <span class="mono n">{d.numero}</span>
+          <span class="t serif">{d.titulo}</span>
+          <span class="r muted">{d.resumo}</span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section paper tip">
+    <div class="wrap tip-grid">
+      <p class="eyebrow"><span class="sec">Para escritórios</span><span>versão personalizada</span></p>
+      <p class="lead">Quer ver as demonstrações com o nome do seu escritório? Peça o link personalizado na conversa de 20 minutos: o assistente aparece como se já fosse de vocês.</p>
+      <a class="btn btn--ghost" href="/contato/">Pedir link personalizado</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { applyOfficeName } from '../../scripts/office';
+  applyOfficeName();
+</script>
+
+<style>
+  .intro {
+    padding-block: 3.5rem 3rem;
+    display: grid;
+  }
+  .intro .wrap {
+    display: grid;
+    gap: 1.5rem;
+    max-width: min(100% - 2 * var(--gutter), 60rem);
+    margin-left: max(var(--gutter), calc((100% - var(--max)) / 2));
+  }
+  .list {
+    padding-bottom: var(--section);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 4rem 1.1fr 1.4fr 2rem;
+    gap: 2rem;
+    align-items: center;
+    padding: 2.4rem 0;
+    border-top: 1px solid var(--line-on-ink);
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+  .row:last-child {
+    border-bottom: 1px solid var(--line-on-ink);
+  }
+  .n {
+    color: var(--lacre-claro);
+  }
+  .t {
+    font-size: clamp(2rem, 1.4rem + 2vw, 3.2rem);
+    line-height: 1;
+    transition: color 0.25s;
+  }
+  .go {
+    font-size: 1.5rem;
+    transition: transform 0.3s var(--ease);
+  }
+  .row:hover .t {
+    color: var(--lacre-claro);
+  }
+  .row:hover .go {
+    transform: translateX(6px);
+  }
+  .tip-grid {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+    max-width: 52rem;
+  }
+  @media (max-width: 860px) {
+    .row {
+      grid-template-columns: 3rem 1fr;
+      gap: 0.8rem 1rem;
+    }
+    .r {
+      grid-column: 2;
+    }
+    .go {
+      display: none;
+    }
+  }
+</style>
