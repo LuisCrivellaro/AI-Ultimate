@@ -7,3 +7,7 @@ dist/
 .DS_Store
 __pycache__/
 .wrangler/
+
+# Dados de prospecção e CRM: contêm nomes de pessoas. O repositório é público.
+prospecting/dados/
+crm/dados/

@@ -1,34 +1,56 @@
 # Checkpoint de continuidade
 
-**Atualizado:** 06/12/2026 · **Fase atual:** 3 de 10 (aguardando escolha do nome)
+**Atualizado:** 06/12/2026 · **Fase atual:** 10 de 10 concluída. Próximo passo: executar o [plano de 7 dias](strategy/plano-7-dias.md).
 
 ## Concluído
 
-- [x] **Fase 1:** ambiente inspecionado (repositório vazio; Node 24, npm 11, Python 3.9, git) e pesquisa de mercado → `research/01-relatorio-de-mercado.md`
-- [x] **Fase 2:** nicho escolhido (escritórios contábeis de médio porte) e oferta definida → `strategy/oferta-comercial.md`
-- [x] **Fase 3:** 5 opções de nome com verificação de domínio → `branding/01-opcoes-de-nome.md`
-- [x] Modelo financeiro (adiantado da Fase 11) → `finance/modelo-financeiro.md`, `finance/modelo.py`, `finance/cenarios.csv`
-- [x] Registro de decisões → `documentation/decisoes.md`
+- [x] **Fase 1:** ambiente e pesquisa de mercado → `research/01-relatorio-de-mercado.md`
+- [x] **Fase 2:** nicho (escritórios contábeis de médio porte) e oferta → `strategy/oferta-comercial.md`
+- [x] **Fase 3:** opções de nome → `branding/01-opcoes-de-nome.md`. **Nome definitivo: Sinete** (D-004)
+- [x] **Fase 4:** identidade visual → `branding/guia-de-marca.md`, `branding/assets/`
+- [x] **Fase 5:** site Astro estático, 13 páginas, formulário com Cloudflare Pages Function + Resend → `website/`
+- [x] **Fase 6:** 3 demos interativas com `?escritorio=` e selo "dados fictícios" → `website/src/pages/demonstracoes/`
+- [x] **Fase 7:** kit comercial (18 materiais + régua de cobrança) → `sales/`
+- [x] **Fase 8:** prospecção e CRM
+  - `prospecting/README.md` (método, fontes, critérios A/B/C, LGPD)
+  - `prospecting/dados/prospects.csv`: 23 prospects (10 A, 6 B, 7 C), pesquisa de 06/12/2026 · **fora do git**
+  - `prospecting/dados/excluidos.md`: 4 descartados com motivo · **fora do git**
+  - `crm/index.html` (CRM em arquivo único) e `crm/gerar-seed.py` (CSV → `crm/dados/seed.js`, **fora do git**)
+- [x] **Fase 9:** `strategy/plano-7-dias.md` (dom 06/12 a sáb 12/12/2026), com rotina de horários livres e de fim de semana
+- [x] **Fase 10:** `documentation/` com índice, 5 documentos técnicos e 4 manuais operacionais
+- [x] Modelo financeiro → `finance/`
+- [x] Registro de decisões D-001 a D-009 → `documentation/decisoes.md`
 
-## Pendente (em ordem)
+## Verificação (06/12/2026)
 
-1. **Luis escolhe o nome** (bloqueia só a identidade visual definitiva).
-2. Fase 4: identidade visual (logo SVG, paleta, tipografia, guia de uso).
-3. Fase 5: site (Astro, estático, para Cloudflare Pages), com formulário de contato funcional.
-4. Fase 6: 3 demos interativas (Coleta de Documentos, Atendente de 1º nível, Triagem e Resumo), personalizáveis pelo nome do escritório na URL.
-5. Fase 7: materiais comerciais (18 itens: apresentação, proposta, contrato para revisão, scripts, mensagens, checklists, relatório, cobrança).
-6. Fase 8: lista de prospects com fontes públicas + CRM simples. **Precisa saber a cidade/região do Luis.**
-7. Fase 9: plano de 7 dias.
-8. Fase 10: testes, revisão e documentação completa.
+- `cd website && npm test`: 4 testes passando.
+- `npx astro build`: 13 páginas.
+- CRM testado no navegador: carga da seed, registro de contato, mudança de etapa, métricas, exportação e reimportação CSV sem perda, layout no celular sem rolagem horizontal.
 
-## Decisões importantes
+## Git
 
-Ver `documentation/decisoes.md` (D-001 a D-007).
+- O Luis já fez um commit ("Commit 1", 06/12/2026) com as fases 1 a 7, e o `main` estava sincronizado com `origin`.
+- O trabalho das fases 8 a 10 **não foi commitado**. Antes de commitar, confira com `git status` que nada de `prospecting/dados/` ou `crm/dados/` aparece (o repositório é público).
 
-## Se o nome escolhido não for "Sinete"
+## Pendências que dependem do Luis
 
-Substituir "Sinete" em: `README.md`, `documentation/decisoes.md` (D-004) e em tudo que for criado depois em `website/`, `demos/` e `sales/`.
+| # | Pendência | Bloqueia |
+|---|---|---|
+| 1 | Informar a cidade | Priorização local da lista |
+| 2 | Escolher e-mail e perfil de LinkedIn para abordar | Início das abordagens |
+| 3 | Autorizar a publicação no `*.pages.dev` | Links personalizados de demo |
+| 4 | Abrir CNPJ com contador (provável ME no Simples, não MEI: **HIPÓTESE**) | Nota fiscal do 1º cliente |
+| 5 | Registrar `sinete.ia.br` ou `.tec.br` | E-mail profissional, formulário com Resend |
+| 6 | Busca da marca no INPI (classes 35, 42 e 9) | Material impresso |
+| 7 | Revisão jurídica do contrato | Assinatura do 1º contrato |
+| 8 | Conta Meta Business e WhatsApp oficial | Produção |
+| 9 | Commit e push das fases 8 a 10 | Versionamento |
+
+## Próximos passos técnicos (depois do 1º "sim")
+
+1. Construir o backend de produção do módulo Coleta (Cloud API + régua + classificação + painel), conforme `documentation/04-fluxos-das-automacoes.md`.
+2. Medir o custo real de WhatsApp e IA no piloto e atualizar `finance/modelo.py`.
 
 ## Próximo comando para continuar
 
-> "Escolhi o nome **X**. Minha cidade é **Y**. Continue a partir da Fase 4."
+> "Minha cidade é **Y**, vou abordar pelo e-mail **[escolha]**, autorizo publicar no pages.dev. Siga o dia 1 do plano de 7 dias."

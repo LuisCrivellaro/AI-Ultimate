@@ -4,6 +4,12 @@ Formato: data · decisão · por quê · como reverter. Decisões novas entram n
 
 ---
 
+### D-009 · 06/12/2026 · CRM em arquivo único com localStorage
+**Por quê:** custo zero, funciona offline abrindo do disco, nenhum dado pessoal sai do computador do Luis. Exportação e importação em CSV e JSON evitam dependência do navegador. **Limite:** sem sincronização entre aparelhos e backup manual. **Reverter:** importar o CSV exportado em qualquer CRM (HubSpot gratuito, planilha); os nomes das colunas são os mesmos de `prospecting/dados/prospects.csv`.
+
+### D-008 · 06/12/2026 · Dados de prospecção e CRM fora do git
+**Por quê:** o repositório no GitHub é público (respondeu HTTP 200 sem login) e a lista traz nomes de sócios e diretores. `prospecting/dados/` e `crm/dados/` estão no `.gitignore`; só o método e os scripts são versionados. **Reverter:** só se o repositório virar privado, e mesmo assim avaliar a LGPD antes.
+
 ### D-007 · 06/12/2026 · Hospedagem do site: Cloudflare Pages (não Vercel Hobby)
 **Por quê:** o plano Hobby da Vercel proíbe uso comercial; Cloudflare Pages é gratuito e permite. **Reverter:** o site é estático, então migra para qualquer host em minutos.
 
