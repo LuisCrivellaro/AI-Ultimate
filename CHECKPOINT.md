@@ -29,8 +29,17 @@
 
 ## Git
 
-- O Luis já fez um commit ("Commit 1", 06/12/2026) com as fases 1 a 7, e o `main` estava sincronizado com `origin`.
-- O trabalho das fases 8 a 10 **não foi commitado**. Antes de commitar, confira com `git status` que nada de `prospecting/dados/` ou `crm/dados/` aparece (o repositório é público).
+- `main`: "Commit 1" (fases 1 a 7).
+- Fases 8 a 10: commit `c1a215e` no branch `fases-8-a-10`, publicado, com o PR [#1](https://github.com/LuisCrivellaro/AI-Ultimate/pull/1) aberto para `main`. **Se o PR ainda não foi mergeado, trabalhe a partir de `fases-8-a-10`**, não do `main`.
+- Este computador não tem login no GitHub (sem `gh`, `git push` pede usuário). Push e PR são feitos pelo Luis, pelo GitHub Desktop.
+- Antes de qualquer commit, `git status` não pode listar nada de `prospecting/dados/` ou `crm/dados/` (o repositório é público).
+
+## Para quem retomar (pessoa ou IA)
+
+1. Ler as regras em [`CLAUDE.md`](CLAUDE.md), este arquivo, [`documentation/decisoes.md`](documentation/decisoes.md) e o [plano de 7 dias](strategy/plano-7-dias.md).
+2. **Dados privados não estão no git.** A lista de prospects (`prospecting/dados/prospects.csv`, 23 linhas), os excluídos e a seed do CRM (`crm/dados/seed.js`) existem só no computador do Luis. Num clone novo, essas pastas vêm vazias: peça os arquivos ao Luis ou refaça a pesquisa pelo método de [`prospecting/README.md`](prospecting/README.md).
+3. **O estado das vendas está no CRM**, no `localStorage` do navegador do Luis, não no repositório. Para saber quem já foi abordado, peça um Backup JSON exportado pelo CRM.
+4. Verificar o ambiente: `cd website && npm install && npm test && npx astro build` (4 testes, 13 páginas).
 
 ## Pendências que dependem do Luis
 
@@ -44,7 +53,7 @@
 | 6 | Busca da marca no INPI (classes 35, 42 e 9) | Material impresso |
 | 7 | Revisão jurídica do contrato | Assinatura do 1º contrato |
 | 8 | Conta Meta Business e WhatsApp oficial | Produção |
-| 9 | Commit e push das fases 8 a 10 | Versionamento |
+| 9 | Revisar e mergear o PR #1 (fases 8 a 10), mais o commit com `CLAUDE.md` e este checkpoint | `main` atualizado |
 
 ## Próximos passos técnicos (depois do 1º "sim")
 
