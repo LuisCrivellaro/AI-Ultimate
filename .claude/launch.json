@@ -2,11 +2,20 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "laboratorio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const h=require('http'),f=require('fs'),p=require('path');const r=p.resolve('app');const t={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.csv':'text/csv','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.md':'text/plain; charset=utf-8'};h.createServer((q,s)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const fp=p.join(r,u);if(!fp.startsWith(r)){s.writeHead(403);return s.end();}f.readFile(fp,(e,b)=>{if(e){s.writeHead(404);return s.end('404');}s.writeHead(200,{'Content-Type':t[p.extname(fp)]||'application/octet-stream'});s.end(b);});}).listen(Number(process.env.PORT)||8792,'127.0.0.1',()=>console.log('Laboratório em http://127.0.0.1:8792/'));"
+      ],
+      "port": 8792
+    },
+    {
       "name": "sinete-site",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "--prefix",
-        "website",
+        "projetos/sinete/website",
         "run",
         "dev",
         "--",
@@ -20,7 +29,7 @@
       "runtimeExecutable": "node",
       "runtimeArgs": [
         "-e",
-        "const h=require('http'),f=require('fs'),p=require('path');const r=p.resolve('crm');const t={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.csv':'text/csv'};h.createServer((q,s)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const fp=p.join(r,u);if(!fp.startsWith(r)){s.writeHead(403);return s.end();}f.readFile(fp,(e,b)=>{if(e){s.writeHead(404);return s.end('404');}s.writeHead(200,{'Content-Type':t[p.extname(fp)]||'application/octet-stream'});s.end(b);});}).listen(Number(process.env.PORT)||8790,'127.0.0.1',()=>console.log('CRM em http://127.0.0.1:8790/'));"
+        "const h=require('http'),f=require('fs'),p=require('path');const r=p.resolve('projetos/sinete/crm');const t={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.csv':'text/csv','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.md':'text/plain; charset=utf-8'};h.createServer((q,s)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const fp=p.join(r,u);if(!fp.startsWith(r)){s.writeHead(403);return s.end();}f.readFile(fp,(e,b)=>{if(e){s.writeHead(404);return s.end('404');}s.writeHead(200,{'Content-Type':t[p.extname(fp)]||'application/octet-stream'});s.end(b);});}).listen(Number(process.env.PORT)||8790,'127.0.0.1',()=>console.log('CRM em http://127.0.0.1:8790/'));"
       ],
       "port": 8790
     }

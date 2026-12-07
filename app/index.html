@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3fd1'/%3E%3Cpath d='M12 7h8M14 7v7l-6 10a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-6-10V7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<!--
+  Laboratório pessoal do Luis: ideias, faíscas e biblioteca de projetos.
+  Uso pessoal, não comercial. Funciona abrindo direto do disco (file://).
+  Dados: localStorage deste navegador. Backup: exportar JSON para app/dados/ (fora do git).
+-->
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#inicio" aria-label="Laboratório, ir para o início">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M12 7h8M14 7v7l-6 10a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-6-10V7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span><b>Laboratório</b><small>ideias e projetos · uso pessoal</small></span>
+  </a>
+  <nav class="tabs" role="tablist" aria-label="Seções">
+    <button role="tab" aria-controls="inicio" aria-selected="true">Início</button>
+    <button role="tab" aria-controls="ideias" aria-selected="false">Ideias <span class="count" id="n-ideias"></span></button>
+    <button role="tab" aria-controls="faiscas" aria-selected="false">Faíscas</button>
+    <button role="tab" aria-controls="projetos" aria-selected="false">Projetos <span class="count" id="n-projetos"></span></button>
+    <button role="tab" aria-controls="ajustes" aria-selected="false">Backup</button>
+  </nav>
+</header>
+
+<div class="banner" id="banner" hidden></div>
+
+<main>
+  <!-- INÍCIO -->
+  <section id="inicio" role="tabpanel">
+    <div class="hero">
+      <p class="kicker" id="saudacao">Bom dia</p>
+      <h1>O que você quer <em>tirar da cabeça</em> hoje?</h1>
+      <form class="capture" id="form-captura" autocomplete="off">
+        <label class="sr-only" for="captura">Nova ideia</label>
+        <input id="captura" placeholder="Anote uma ideia em uma linha e aperte Enter" maxlength="160">
+        <button class="btn primary" type="submit">Guardar</button>
+      </form>
+      <p class="hint">Não precisa estar pronta. Detalhes depois, na aba Ideias.</p>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="grid-2">
+      <article class="panel spark-panel">
+        <header class="panel-head"><h2>Faísca do dia</h2><button class="btn ghost small" id="btn-outra-inicio" type="button">Outra</button></header>
+        <p class="lente" id="inicio-lente"></p>
+        <p class="pergunta" id="inicio-pergunta"></p>
+        <button class="btn small" type="button" data-goto="faiscas">Responder na aba Faíscas →</button>
+      </article>
+      <article class="panel">
+        <header class="panel-head"><h2>Próximos passos</h2><button class="btn ghost small" type="button" data-goto="projetos">Biblioteca →</button></header>
+        <ul class="steps" id="proximos"></ul>
+      </article>
+    </div>
+
+    <article class="panel">
+      <header class="panel-head"><h2>Ideias mais promissoras</h2><button class="btn ghost small" type="button" data-goto="ideias">Todas →</button></header>
+      <ul class="rank" id="top-ideias"></ul>
+    </article>
+  </section>
+
+  <!-- IDEIAS -->
+  <section id="ideias" role="tabpanel" hidden>
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Caixa de ideias</p>
+        <h1>Guarde tudo. <em>Escolha depois.</em></h1>
+        <p class="muted">Nota = interesse × 2 − esforço. É só para ordenar, não para decidir por você.</p>
+      </div>
+      <button class="btn primary" id="btn-nova-ideia" type="button">+ Nova ideia</button>
+    </div>
+    <div class="filters">
+      <label class="sr-only" for="q-ideias">Buscar ideias</label>
+      <input type="search" id="q-ideias" placeholder="Buscar por título, tag, nota...">
+      <div class="seg" role="group" aria-label="Filtrar por status" id="f-status-ideias"></div>
+    </div>
+    <div class="cards" id="lista-ideias"></div>
+  </section>
+
+  <!-- FAÍSCAS -->
+  <section id="faiscas" role="tabpanel" hidden>
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Achar ideias novas</p>
+        <h1>Uma pergunta <em>por vez.</em></h1>
+        <p class="muted">Responda rápido, sem filtrar. Cada resposta vira uma ideia na caixa, com a pergunta guardada como origem.</p>
+      </div>
+    </div>
+    <div class="grid-2 faisca-grid">
+      <article class="panel spark-big">
+        <div class="lentes" id="lentes" role="group" aria-label="Escolher lente"></div>
+        <p class="lente" id="f-lente"></p>
+        <p class="pergunta big" id="f-pergunta"></p>
+        <form id="form-faisca" autocomplete="off">
+          <label class="sr-only" for="f-resposta">Sua resposta</label>
+          <textarea id="f-resposta" rows="3" placeholder="Primeira coisa que vier à cabeça..."></textarea>
+          <div class="row">
+            <button class="btn" type="button" id="btn-outra">Outra pergunta</button>
+            <button class="btn primary" type="submit">Guardar como ideia</button>
+          </div>
+        </form>
+      </article>
+      <article class="panel">
+        <h2>Brainstorm com IA</h2>
+        <p class="muted">Monta um pedido com os seus interesses e as ideias que você já tem, para colar no Claude ou em outro assistente. Nada é enviado daqui: você copia e cola.</p>
+        <label class="f">Seus interesses e habilidades
+          <textarea id="interesses" rows="3" placeholder="Ex.: Python, automação, música, finanças pessoais, fotografia"></textarea>
+        </label>
+        <label class="f">Quanto tempo por semana você tem para um projeto?
+          <select id="tempo"><option>2 horas</option><option selected>5 horas</option><option>10 horas</option><option>Um fim de semana inteiro</option></select>
+        </label>
+        <button class="btn primary" id="btn-prompt" type="button">Copiar prompt para IA</button>
+        <details class="prompt-preview"><summary>Ver o texto</summary><pre id="prompt-texto"></pre></details>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos" role="tabpanel" hidden>
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Biblioteca de projetos</p>
+        <h1>Tudo o que você <em>começou.</em></h1>
+        <p class="muted">Inclusive os pausados e arquivados: projeto parado também ensina.</p>
+      </div>
+      <button class="btn primary" id="btn-novo-projeto" type="button">+ Novo projeto</button>
+    </div>
+    <div class="filters">
+      <label class="sr-only" for="q-projetos">Buscar projetos</label>
+      <input type="search" id="q-projetos" placeholder="Buscar por nome, tag, pasta...">
+      <div class="seg" role="group" aria-label="Filtrar por status" id="f-status-projetos"></div>
+    </div>
+    <div class="cards lib" id="lista-projetos"></div>
+  </section>
+
+  <!-- BACKUP -->
+  <section id="ajustes" role="tabpanel" hidden>
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Backup</p>
+        <h1>Seus dados ficam <em>só aqui.</em></h1>
+        <p class="muted">Tudo é salvo neste navegador, neste computador. Outro navegador começa vazio. Exporte um backup de vez em quando e guarde em <code>app/dados/</code>, pasta que fica fora do git (o repositório é público).</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <article class="panel">
+        <h2>Exportar e importar</h2>
+        <p class="muted" id="info-backup"></p>
+        <div class="row">
+          <button class="btn primary" id="btn-exportar" type="button">Exportar backup (JSON)</button>
+          <button class="btn" id="btn-importar" type="button">Importar backup</button>
+        </div>
+        <input type="file" id="file-in" accept=".json,application/json" hidden>
+      </article>
+      <article class="panel">
+        <h2>Começar do zero</h2>
+        <p class="muted">Apaga ideias e projetos deste navegador. A biblioteca volta só com o projeto arquivado da Sinete.</p>
+        <button class="btn danger" id="btn-zerar" type="button">Apagar tudo</button>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">Uso pessoal · não comercial · dados só neste navegador · <span id="ultimo-backup"></span></footer>
+
+<!-- Editor de ideia -->
+<dialog id="dlg-ideia" aria-labelledby="ideia-titulo">
+  <form id="form-ideia" method="dialog" novalidate>
+    <header class="dlg-head"><p class="kicker" id="ideia-meta">Ideia</p><h2 id="ideia-titulo">Nova ideia</h2><button type="button" class="x" data-close aria-label="Fechar">×</button></header>
+    <div class="dlg-body fields">
+      <label class="f wide">Título *<input name="titulo" required maxlength="160"></label>
+      <label class="f wide">O que é, em poucas linhas<textarea name="descricao" rows="3"></textarea></label>
+      <label class="f">Status<select name="status"></select></label>
+      <label class="f">Tags (separe por vírgula)<input name="tags" placeholder="automação, python"></label>
+      <label class="f">Interesse<select name="interesse"><option value="1">1 · tanto faz</option><option value="2">2</option><option value="3">3 · curioso</option><option value="4">4</option><option value="5">5 · não paro de pensar</option></select></label>
+      <label class="f">Esforço<select name="esforco"><option value="1">Pequeno · um fim de semana</option><option value="2">Médio · algumas semanas</option><option value="3">Grande · meses</option></select></label>
+      <label class="f wide">Origem (de onde veio)<input name="origem" placeholder="Faísca, conversa, artigo, problema que tive..."></label>
+      <label class="f wide">Notas<textarea name="notas" rows="3"></textarea></label>
+    </div>
+    <footer class="dlg-foot">
+      <button type="button" class="btn danger" id="btn-excluir-ideia">Excluir</button>
+      <span class="row">
+        <button type="button" class="btn" id="btn-virar-projeto">Virar projeto</button>
+        <button type="submit" class="btn primary">Salvar</button>
+      </span>
+    </footer>
+  </form>
+</dialog>
+
+<!-- Editor de projeto -->
+<dialog id="dlg-projeto" aria-labelledby="projeto-titulo">
+  <form id="form-projeto" method="dialog" novalidate>
+    <header class="dlg-head"><p class="kicker" id="projeto-meta">Projeto</p><h2 id="projeto-titulo">Novo projeto</h2><button type="button" class="x" data-close aria-label="Fechar">×</button></header>
+    <div class="dlg-body fields">
+      <label class="f wide">Nome *<input name="nome" required maxlength="120"></label>
+      <label class="f wide">Em uma frase: o que é e para quê<textarea name="resumo" rows="2"></textarea></label>
+      <label class="f">Status<select name="status"></select></label>
+      <label class="f">Tags e tecnologias<input name="tags" placeholder="astro, python, ia"></label>
+      <label class="f">Pasta no repositório<input name="pasta" placeholder="projetos/nome-do-projeto"></label>
+      <label class="f">Link (repositório, site, doc)<input name="link" type="url" placeholder="https://"></label>
+      <label class="f wide">Próximo passo<input name="proximo" placeholder="A menor ação que faz o projeto andar"></label>
+      <label class="f">Data do próximo passo<input name="proximo_data" type="date"></label>
+      <div class="f wide">
+        <span>Checklist de início</span>
+        <ul class="checklist" id="checklist"></ul>
+        <div class="row add-item"><label class="sr-only" for="novo-item">Novo item</label><input id="novo-item" placeholder="Adicionar item"><button type="button" class="btn small" id="btn-add-item">Adicionar</button></div>
+      </div>
+      <div class="f wide" id="cmd-wrap">
+        <span>Criar a pasta do projeto (no terminal, na raiz do repositório)</span>
+        <div class="cmd"><code id="cmd-novo"></code><button type="button" class="btn small" id="btn-copiar-cmd">Copiar</button></div>
+      </div>
+      <label class="f wide">Notas e aprendizados<textarea name="notas" rows="4"></textarea></label>
+    </div>
+    <footer class="dlg-foot">
+      <button type="button" class="btn danger" id="btn-excluir-projeto">Excluir</button>
+      <span class="row"><button type="button" class="btn" data-close>Cancelar</button><button type="submit" class="btn primary">Salvar</button></span>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="dlg-confirm" class="small" aria-labelledby="confirm-titulo">
+  <form method="dialog">
+    <header class="dlg-head"><h2 id="confirm-titulo"></h2></header>
+    <div class="dlg-body"><p id="confirm-texto"></p></div>
+    <footer class="dlg-foot"><span></span><span class="row"><button class="btn" value="nao">Cancelar</button><button class="btn danger" value="sim" id="confirm-ok">Confirmar</button></span></footer>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="faiscas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
