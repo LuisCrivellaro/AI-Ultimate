@@ -8,6 +8,6 @@ dist/
 __pycache__/
 .wrangler/
 
-# Dados de prospecção e CRM: contêm nomes de pessoas. O repositório é público.
-prospecting/dados/
-crm/dados/
+# Dados pessoais e privados: qualquer pasta chamada dados/ fica fora do git.
+# O repositório é público.
+dados/

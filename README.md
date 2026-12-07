@@ -1,51 +1,36 @@
-# AI-Ultimate · Agência de Automação com IA
+# AI-Ultimate · Laboratório pessoal
 
-> Marca: **Sinete**. *A rotina do escritório, selada.* Nome escolhido em 06/12/2026 ([opções avaliadas](branding/01-opcoes-de-nome.md) · [guia de marca](branding/guia-de-marca.md)).
+> **Uso pessoal. Não é um produto e não é para vender.** Este repositório é o sistema do Luis para ter ideias novas, transformar as boas em projetos e guardar todos os projetos numa biblioteca.
 
-Agência que implanta, para **escritórios contábeis de médio porte**, uma central de atendimento e coleta de documentos com IA no **WhatsApp oficial**: cobra e organiza os documentos do mês, responde as dúvidas de rotina e encaminha o resto para a pessoa certa, já resumido.
+## O que tem aqui
 
-## Estado atual
-
-Veja [`CHECKPOINT.md`](CHECKPOINT.md): o que está pronto, o que falta e qual é o próximo passo. Para começar a vender, siga o [plano de 7 dias](strategy/plano-7-dias.md).
-
-## Mapa do repositório
-
-| Pasta | Conteúdo |
+| Pasta | Para quê |
 |---|---|
-| `research/` | Pesquisa de mercado e ranking de nichos |
-| `strategy/` | Oferta comercial e preços; [plano de 7 dias](strategy/plano-7-dias.md) |
-| `branding/` | Opções de nome, guia de marca e logos em SVG |
-| `finance/` | Modelo financeiro (`modelo.py` gera os cenários) |
-| `website/` | Site da agência (Astro, estático, para Cloudflare Pages): 13 páginas, 3 demos interativas e 2 apresentações |
-| `sales/` | Kit comercial: proposta, orçamento, contrato (minuta), roteiros, objeções, mensagens, checklists, relatório, cobrança ([índice](sales/README.md)) |
-| `prospecting/` | Método de prospecção ([README](prospecting/README.md)). A lista fica em `prospecting/dados/`, **fora do git** |
-| `crm/` | CRM em arquivo único (`index.html`) e gerador da seed (`gerar-seed.py`). Os dados ficam em `crm/dados/`, **fora do git** |
-| `documentation/` | Instalação, publicação, arquitetura, fluxos, manutenção, manuais e registro de decisões ([índice](documentation/README.md)) |
+| [`app/`](app/) | O **Laboratório**: caixa de ideias, faíscas (perguntas para achar ideias), "virar projeto" e biblioteca de projetos. Abre direto no navegador |
+| [`projetos/`](projetos/) | Uma pasta por projeto. `_modelo/` é o modelo usado para criar projetos novos |
+| [`scripts/`](scripts/) | `novo-projeto.py`: cria a pasta de um projeto a partir do modelo |
+| `projetos/sinete/` | Projeto **arquivado**: o estudo de uma agência de automação. Fica só como referência; não é para vender |
 
-## Comandos
+## Como usar
 
-```bash
-cd website && npm install && npm run dev
-```
+1. Abra `app/index.html` no navegador (dois cliques no arquivo). Funciona sem internet e sem servidor.
+2. **Início:** anote uma ideia em uma linha e aperte Enter.
+3. **Faíscas:** responda perguntas que puxam ideias, ou copie um prompt pronto para fazer um brainstorm no Claude.
+4. **Ideias:** dê nota de interesse e esforço; as mais promissoras sobem.
+5. **Virar projeto:** abre o projeto com um checklist de início e o comando para criar a pasta:
 
 ```bash
-cd website && npm test && npx astro build
+python3 scripts/novo-projeto.py "Nome do projeto"
 ```
 
-```bash
-python3 crm/gerar-seed.py
-```
+6. **Projetos:** a biblioteca, com status (planejando, ativo, pausado, concluído, arquivado), próximo passo e notas.
 
-```bash
-python3 finance/modelo.py --csv
-```
+## Onde ficam os dados
 
-Depois de gerar a seed, abra `crm/index.html` no navegador. Detalhes em [`documentation/01-instalacao-e-execucao.md`](documentation/01-instalacao-e-execucao.md).
+- Ideias e projetos do Laboratório ficam no navegador (`localStorage`), só neste computador. Outro navegador começa vazio.
+- Faça **Backup** (aba Backup) de vez em quando e guarde o JSON em `app/dados/`.
+- **O repositório no GitHub é público.** Qualquer pasta chamada `dados/` fica fora do git. Não coloque ideias pessoais em arquivos versionados se não quiser que fiquem públicas (ou torne o repositório privado).
 
-## Regras do projeto
+## Regras
 
-- Nada é publicado, registrado, comprado, enviado a clientes ou commitado sem autorização explícita do Luis.
-- Nenhum dado, depoimento, cliente ou resultado inventado. Dados de demonstração são sempre marcados como fictícios.
-- Credenciais só em variáveis de ambiente (`.env`, `.dev.vars`), nunca versionadas.
-- **O repositório é público:** dados pessoais (prospects, CRM) só em `prospecting/dados/` e `crm/dados/`, que estão no `.gitignore`.
-- WhatsApp só pela Cloud API oficial da Meta.
+Ver [`CLAUDE.md`](CLAUDE.md). Resumo: uso pessoal; nada é publicado, pago, enviado, commitado ou apagado sem autorização do Luis; segredos nunca no código.
