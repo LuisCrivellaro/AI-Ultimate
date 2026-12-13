@@ -1,0 +1,13 @@
+{
+  "name": "ai-ultimate",
+  "private": true,
+  "description": "Sistema pessoal de inteligência comercial: descoberta de oportunidades, geração e validação de negócios e prospecção. Uso pessoal.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node motor/servidor.mjs",
+    "test": "node --test motor/testes/motor.test.mjs",
+    "rotina": "node motor/cli.mjs rotina",
+    "cli": "node motor/cli.mjs"
+  }
+}
