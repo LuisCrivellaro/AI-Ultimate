@@ -3,240 +3,377 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laboratório</title>
+<title>AI-Ultimate</title>
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3fd1'/%3E%3Cpath d='M12 7h8M14 7v7l-6 10a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-6-10V7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3fd1'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23fff'/%3E%3Cpath d='M16 3v5M16 24v5M3 16h5M24 16h5' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="app.css">
 <!--
-  Laboratório pessoal do Luis: ideias, faíscas e biblioteca de projetos.
-  Uso pessoal, não comercial. Funciona abrindo direto do disco (file://).
-  Dados: localStorage deste navegador. Backup: exportar JSON para app/dados/ (fora do git).
+  AI-Ultimate: sistema pessoal de inteligência comercial do Luis.
+  Precisa do servidor local: node motor/servidor.mjs  →  http://127.0.0.1:8792/
+  Dados em dados/inteligencia/ (fora do git; o repositório é público).
 -->
 </head>
 <body>
 
-<header class="top">
-  <a class="brand" href="#inicio" aria-label="Laboratório, ir para o início">
-    <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M12 7h8M14 7v7l-6 10a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-6-10V7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    <span><b>Laboratório</b><small>ideias e projetos · uso pessoal</small></span>
-  </a>
-  <nav class="tabs" role="tablist" aria-label="Seções">
-    <button role="tab" aria-controls="inicio" aria-selected="true">Início</button>
-    <button role="tab" aria-controls="ideias" aria-selected="false">Ideias <span class="count" id="n-ideias"></span></button>
-    <button role="tab" aria-controls="faiscas" aria-selected="false">Faíscas</button>
-    <button role="tab" aria-controls="projetos" aria-selected="false">Projetos <span class="count" id="n-projetos"></span></button>
-    <button role="tab" aria-controls="ajustes" aria-selected="false">Backup</button>
-  </nav>
-</header>
+<div class="layout">
+  <aside class="side">
+    <a class="brand" href="#dashboard" aria-label="AI-Ultimate, ir para o painel">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+      <span><b>AI-Ultimate</b><small>inteligência comercial</small></span>
+    </a>
+    <nav class="nav" aria-label="Módulos">
+      <p class="nav-grupo">Descobrir</p>
+      <a href="#dashboard" data-mod="dashboard">Dashboard <span class="count" id="n-alertas"></span></a>
+      <a href="#radar" data-mod="radar">Radar de Oportunidades</a>
+      <a href="#gerador" data-mod="gerador">Gerador de Negócios</a>
+      <a href="#tendencias" data-mod="tendencias">Tendências</a>
+      <a href="#internacional" data-mod="internacional">Negócios Internacionais</a>
+      <p class="nav-grupo">Vender</p>
+      <a href="#prospeccao" data-mod="prospeccao">Prospecção</a>
+      <a href="#leads" data-mod="leads">Leads Qualificados <span class="count" id="n-leads"></span></a>
+      <p class="nav-grupo">Decidir</p>
+      <a href="#validacao" data-mod="validacao">Validação de Negócios</a>
+      <a href="#concorrentes" data-mod="concorrentes">Análise de Concorrentes</a>
+      <a href="#projetos" data-mod="projetos">Projetos em Execução</a>
+      <p class="nav-grupo">Sistema</p>
+      <a href="#agentes" data-mod="agentes">Agentes de IA <span class="count" id="n-pedidos"></span></a>
+      <a href="#historico" data-mod="historico">Histórico de Pesquisas</a>
+      <a href="#config" data-mod="config">Configurações</a>
+    </nav>
+    <p class="side-foot" id="side-status"></p>
+  </aside>
 
-<div class="banner" id="banner" hidden></div>
+  <main>
+    <div class="banner" id="banner" hidden></div>
 
-<main>
-  <!-- INÍCIO -->
-  <section id="inicio" role="tabpanel">
-    <div class="hero">
-      <p class="kicker" id="saudacao">Bom dia</p>
-      <h1>O que você quer <em>tirar da cabeça</em> hoje?</h1>
-      <form class="capture" id="form-captura" autocomplete="off">
-        <label class="sr-only" for="captura">Nova ideia</label>
-        <input id="captura" placeholder="Anote uma ideia em uma linha e aperte Enter" maxlength="160">
-        <button class="btn primary" type="submit">Guardar</button>
-      </form>
-      <p class="hint">Não precisa estar pronta. Detalhes depois, na aba Ideias.</p>
-    </div>
+    <!-- DASHBOARD -->
+    <section id="dashboard" hidden>
+      <div class="hero">
+        <p class="kicker" id="saudacao">Painel</p>
+        <h1>O que dá dinheiro <em>que eu ainda não sei?</em></h1>
+        <p class="muted">O motor coleta sinais reais (reclamações, pedidos de ferramenta, avaliações ruins, lançamentos, empresas locais). Os agentes no Claude Code transformam isso em negócios, validação e clientes.</p>
+        <div class="acoes" id="acoes"></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="grid-2">
+        <article class="panel"><header class="panel-head"><h2>Alertas</h2><button class="btn ghost small" id="btn-alertas-lidos" type="button">Marcar todos como lidos</button></header><ul class="lista" id="d-alertas"></ul></article>
+        <article class="panel"><header class="panel-head"><h2>Temas recorrentes nas dores</h2><a class="btn ghost small" href="#radar">Radar →</a></header><div class="chips" id="d-temas"></div><p class="hint">Pares de palavras que aparecem em 3 ou mais sinais diferentes nos últimos 30 dias.</p></article>
+      </div>
+      <div class="grid-2">
+        <article class="panel"><header class="panel-head"><h2>Melhores oportunidades</h2><a class="btn ghost small" href="#gerador">Todas →</a></header><ul class="lista" id="d-ops"></ul></article>
+        <article class="panel"><header class="panel-head"><h2>Leads mais qualificados</h2><a class="btn ghost small" href="#leads">Todos →</a></header><ul class="lista" id="d-leads"></ul></article>
+      </div>
+      <div class="grid-2">
+        <article class="panel"><header class="panel-head"><h2>Dores mais fortes (7 dias)</h2><a class="btn ghost small" href="#radar">Radar →</a></header><ul class="lista" id="d-dores"></ul></article>
+        <article class="panel"><header class="panel-head"><h2>Rotina automática</h2><button class="btn small" id="btn-rotina" type="button">Rodar agora</button></header><div id="d-agenda"></div><ul class="lista" id="d-pesquisas"></ul></article>
+      </div>
+    </section>
 
-    <div class="stats" id="stats"></div>
+    <!-- RADAR -->
+    <section id="radar" hidden>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Opportunity Hunter · Pain Finder</p>
+          <h1>Radar de <em>oportunidades</em></h1>
+          <p class="muted">Dores, pedidos de ferramenta e avaliações ruins coletados de fontes públicas. A força (0–10) é uma heurística de frases; a prova é o link.</p>
+        </div>
+        <div class="row"><button class="btn primary" type="button" data-tarefa="radar">Rodar radar agora</button></div>
+      </div>
+      <div class="chips" id="r-temas"></div>
+      <div class="filters">
+        <input type="search" id="r-q" placeholder="Buscar nos sinais..." aria-label="Buscar nos sinais">
+        <select id="r-tipo" aria-label="Tipo"><option value="dor,pedido-ferramenta,avaliacao-ruim">Dores e pedidos</option><option value="dor">Dor (comunidades)</option><option value="pedido-ferramenta">Pedido de ferramenta</option><option value="avaliacao-ruim">Avaliação ruim de app</option><option value="noticia">Notícias</option><option value="">Todos</option></select>
+        <select id="r-forca" aria-label="Força mínima"><option value="0">Qualquer força</option><option value="3">Força 3+</option><option value="4" selected>Força 4+</option><option value="6">Força 6+</option></select>
+        <select id="r-ordem" aria-label="Ordem"><option value="forca">Mais fortes</option><option value="">Mais recentes</option><option value="engajamento">Mais engajamento</option></select>
+        <select id="r-status" aria-label="Status"><option value="">Não descartados</option><option value="novo">Novos</option><option value="usado">Usados em oportunidade</option><option value="descartado">Descartados</option></select>
+      </div>
+      <div class="selbar" id="r-selbar" hidden><span id="r-nsel"></span><button class="btn primary small" type="button" id="btn-gerar-sel">Gerar negócio com os selecionados</button><button class="btn small" type="button" id="btn-limpar-sel">Limpar</button></div>
+      <p class="muted small" id="r-total"></p>
+      <div class="sinais" id="r-lista"></div>
+    </section>
 
-    <div class="grid-2">
-      <article class="panel spark-panel">
-        <header class="panel-head"><h2>Faísca do dia</h2><button class="btn ghost small" id="btn-outra-inicio" type="button">Outra</button></header>
-        <p class="lente" id="inicio-lente"></p>
-        <p class="pergunta" id="inicio-pergunta"></p>
-        <button class="btn small" type="button" data-goto="faiscas">Responder na aba Faíscas →</button>
-      </article>
+    <!-- GERADOR -->
+    <section id="gerador" hidden>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Business Generator</p>
+          <h1>Gerador de <em>negócios</em></h1>
+          <p class="muted">Cada oportunidade tem os 25 itens, evidências com link e nota de 0 a 100. Sem evidência, a nota de demanda é cortada automaticamente.</p>
+        </div>
+      </div>
       <article class="panel">
-        <header class="panel-head"><h2>Próximos passos</h2><button class="btn ghost small" type="button" data-goto="projetos">Biblioteca →</button></header>
-        <ul class="steps" id="proximos"></ul>
-      </article>
-    </div>
-
-    <article class="panel">
-      <header class="panel-head"><h2>Ideias mais promissoras</h2><button class="btn ghost small" type="button" data-goto="ideias">Todas →</button></header>
-      <ul class="rank" id="top-ideias"></ul>
-    </article>
-  </section>
-
-  <!-- IDEIAS -->
-  <section id="ideias" role="tabpanel" hidden>
-    <div class="sec-head">
-      <div>
-        <p class="kicker">Caixa de ideias</p>
-        <h1>Guarde tudo. <em>Escolha depois.</em></h1>
-        <p class="muted">Nota = interesse × 2 − esforço. É só para ordenar, não para decidir por você.</p>
-      </div>
-      <button class="btn primary" id="btn-nova-ideia" type="button">+ Nova ideia</button>
-    </div>
-    <div class="filters">
-      <label class="sr-only" for="q-ideias">Buscar ideias</label>
-      <input type="search" id="q-ideias" placeholder="Buscar por título, tag, nota...">
-      <div class="seg" role="group" aria-label="Filtrar por status" id="f-status-ideias"></div>
-    </div>
-    <div class="cards" id="lista-ideias"></div>
-  </section>
-
-  <!-- FAÍSCAS -->
-  <section id="faiscas" role="tabpanel" hidden>
-    <div class="sec-head">
-      <div>
-        <p class="kicker">Achar ideias novas</p>
-        <h1>Uma pergunta <em>por vez.</em></h1>
-        <p class="muted">Responda rápido, sem filtrar. Cada resposta vira uma ideia na caixa, com a pergunta guardada como origem.</p>
-      </div>
-    </div>
-    <div class="grid-2 faisca-grid">
-      <article class="panel spark-big">
-        <div class="lentes" id="lentes" role="group" aria-label="Escolher lente"></div>
-        <p class="lente" id="f-lente"></p>
-        <p class="pergunta big" id="f-pergunta"></p>
-        <form id="form-faisca" autocomplete="off">
-          <label class="sr-only" for="f-resposta">Sua resposta</label>
-          <textarea id="f-resposta" rows="3" placeholder="Primeira coisa que vier à cabeça..."></textarea>
-          <div class="row">
-            <button class="btn" type="button" id="btn-outra">Outra pergunta</button>
-            <button class="btn primary" type="submit">Guardar como ideia</button>
-          </div>
+        <h2>Pedir novas ideias aos agentes</h2>
+        <form class="fields" id="f-gerar" autocomplete="off">
+          <label class="f">Tema, nicho ou público (opcional)<input name="tema" placeholder="ex.: clínicas veterinárias, freelancers, nota fiscal"></label>
+          <label class="f">Tipo de negócio<select name="modelo" id="g-modelo"></select></label>
+          <label class="f">Mercado<select name="mercado"><option value="">Qualquer</option><option>Brasil</option><option>Internacional</option><option>Adaptar ao Brasil</option></select></label>
+          <label class="f">Restrição (opcional)<input name="restricao" placeholder="ex.: primeira venda em 30 dias, sem investimento"></label>
+          <div class="f wide row"><button class="btn primary" type="submit">Criar pedido para o Business Generator</button><span class="hint">Os agentes rodam no Claude Code: o pedido fica na fila e o comando é copiado.</span></div>
         </form>
       </article>
-      <article class="panel">
-        <h2>Brainstorm com IA</h2>
-        <p class="muted">Monta um pedido com os seus interesses e as ideias que você já tem, para colar no Claude ou em outro assistente. Nada é enviado daqui: você copia e cola.</p>
-        <label class="f">Seus interesses e habilidades
-          <textarea id="interesses" rows="3" placeholder="Ex.: Python, automação, música, finanças pessoais, fotografia"></textarea>
-        </label>
-        <label class="f">Quanto tempo por semana você tem para um projeto?
-          <select id="tempo"><option>2 horas</option><option selected>5 horas</option><option>10 horas</option><option>Um fim de semana inteiro</option></select>
-        </label>
-        <button class="btn primary" id="btn-prompt" type="button">Copiar prompt para IA</button>
-        <details class="prompt-preview"><summary>Ver o texto</summary><pre id="prompt-texto"></pre></details>
-      </article>
-    </div>
-  </section>
-
-  <!-- PROJETOS -->
-  <section id="projetos" role="tabpanel" hidden>
-    <div class="sec-head">
-      <div>
-        <p class="kicker">Biblioteca de projetos</p>
-        <h1>Tudo o que você <em>começou.</em></h1>
-        <p class="muted">Inclusive os pausados e arquivados: projeto parado também ensina.</p>
+      <div class="filters">
+        <input type="search" id="g-q" placeholder="Buscar oportunidades..." aria-label="Buscar oportunidades">
+        <select id="g-fmodelo" aria-label="Filtrar por modelo"></select>
+        <select id="g-fmercado" aria-label="Filtrar por mercado"><option value="">Todos os mercados</option><option>Brasil</option><option>Internacional</option><option>Adaptar ao Brasil</option></select>
+        <select id="g-fstatus" aria-label="Filtrar por status"><option value="">Ativas</option><option>Nova</option><option>Em validação</option><option>Validada</option><option>Em execução</option><option>Descartada</option></select>
       </div>
-      <button class="btn primary" id="btn-novo-projeto" type="button">+ Novo projeto</button>
-    </div>
-    <div class="filters">
-      <label class="sr-only" for="q-projetos">Buscar projetos</label>
-      <input type="search" id="q-projetos" placeholder="Buscar por nome, tag, pasta...">
-      <div class="seg" role="group" aria-label="Filtrar por status" id="f-status-projetos"></div>
-    </div>
-    <div class="cards lib" id="lista-projetos"></div>
-  </section>
+      <div class="cards" id="g-lista"></div>
+    </section>
 
-  <!-- BACKUP -->
-  <section id="ajustes" role="tabpanel" hidden>
-    <div class="sec-head">
-      <div>
-        <p class="kicker">Backup</p>
-        <h1>Seus dados ficam <em>só aqui.</em></h1>
-        <p class="muted">Tudo é salvo neste navegador, neste computador. Outro navegador começa vazio. Exporte um backup de vez em quando e guarde em <code>app/dados/</code>, pasta que fica fora do git (o repositório é público).</p>
-      </div>
-    </div>
-    <div class="grid-2">
-      <article class="panel">
-        <h2>Exportar e importar</h2>
-        <p class="muted" id="info-backup"></p>
-        <div class="row">
-          <button class="btn primary" id="btn-exportar" type="button">Exportar backup (JSON)</button>
-          <button class="btn" id="btn-importar" type="button">Importar backup</button>
+    <!-- PROSPECÇÃO -->
+    <section id="prospeccao" hidden>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Lead Hunter</p>
+          <h1>Prospecção de <em>clientes</em></h1>
+          <p class="muted">Empresas reais do OpenStreetMap por segmento e cidade. O motor visita o site de cada uma (uma vez, respeitando robots.txt), registra o que está quebrado e pré-qualifica. Nada é enviado.</p>
         </div>
-        <input type="file" id="file-in" accept=".json,application/json" hidden>
+      </div>
+      <div class="grid-2">
+        <article class="panel">
+          <h2>Buscar empresas</h2>
+          <form class="fields" id="f-prospectar" autocomplete="off">
+            <label class="f">Cidade<input name="cidade" list="dl-cidades" placeholder="Campinas, SP" required></label>
+            <label class="f">Segmento<select name="segmento" id="p-segmento"></select></label>
+            <label class="f">Máximo de empresas<input name="limite" type="number" min="5" max="150" value="40"></label>
+            <label class="f check"><input name="auditar" type="checkbox" checked> Visitar e auditar os sites</label>
+            <div class="f wide row"><button class="btn primary" type="submit">Buscar empresas</button></div>
+          </form>
+          <datalist id="dl-cidades"></datalist>
+        </article>
+        <article class="panel">
+          <h2>Atalhos de venda</h2>
+          <p class="muted small">Rodam a busca em vários segmentos, um depois do outro, na cidade escolhida ao lado.</p>
+          <div class="row wrap">
+            <button class="btn" type="button" data-preset="sites">Vender sites (segmentos favoritos)</button>
+            <button class="btn" type="button" data-preset="agentes">Vender agentes de IA (negócios de agenda)</button>
+            <button class="btn" type="button" data-preset="automacoes">Vender automações (pedido aos agentes)</button>
+          </div>
+          <h2 class="mt">Auditar um site</h2>
+          <form class="row" id="f-auditar" autocomplete="off"><input name="url" placeholder="https://site-da-empresa.com.br" aria-label="URL do site" class="grow"><button class="btn" type="submit">Auditar</button></form>
+          <div id="p-auditoria"></div>
+        </article>
+      </div>
+      <article class="panel"><header class="panel-head"><h2>Últimas buscas</h2><a class="btn ghost small" href="#leads">Ver leads →</a></header><ul class="lista" id="p-historico"></ul>
+        <p class="hint">O OpenStreetMap no Brasil é incompleto: muitas empresas não estão no mapa ou estão sem site e contato. "Sem site no mapa" é hipótese até confirmar. Para completar, peça ao agente: <code>/prospectar dentistas em Campinas, SP</code>.</p>
       </article>
+    </section>
+
+    <!-- LEADS -->
+    <section id="leads" hidden>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Lead Qualifier · Sales Strategist</p>
+          <h1>Leads <em>qualificados</em></h1>
+          <p class="muted">Nota de 0 a 100: problema evidenciado 25 · encaixe 20 · canal público 15 · capacidade de pagar 15 · urgência 15 · confiabilidade 10.</p>
+        </div>
+        <button class="btn" type="button" id="btn-csv-leads">Exportar CSV</button>
+      </div>
+      <div class="filters">
+        <input type="search" id="l-q" placeholder="Buscar empresa, problema, site..." aria-label="Buscar leads">
+        <select id="l-status" aria-label="Status"></select>
+        <select id="l-segmento" aria-label="Segmento"></select>
+        <select id="l-cidade" aria-label="Cidade"></select>
+        <select id="l-min" aria-label="Nota mínima"><option value="0">Qualquer nota</option><option value="35">35+</option><option value="50">50+ (qualificados)</option><option value="70">70+ (quentes)</option></select>
+      </div>
+      <p class="muted small" id="l-total"></p>
+      <div class="tabela-wrap"><table class="tabela" id="l-tabela"><thead><tr><th>Nota</th><th>Empresa</th><th>Segmento · cidade</th><th>Problema observado</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- VALIDAÇÃO -->
+    <section id="validacao" hidden>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Market Validator</p>
+          <h1>Validação de <em>negócios</em></h1>
+          <p class="muted">Primeiro, sinais públicos (automático): quantas pessoas falam do problema, quantos apps já cobram por isso e com que nota. Depois, a validação profunda com os agentes e um teste de pré-venda.</p>
+        </div>
+      </div>
       <article class="panel">
-        <h2>Começar do zero</h2>
-        <p class="muted">Apaga ideias e projetos deste navegador. A biblioteca volta só com o projeto arquivado da Sinete.</p>
-        <button class="btn danger" id="btn-zerar" type="button">Apagar tudo</button>
+        <form class="fields" id="f-validar" autocomplete="off">
+          <label class="f wide">Ideia<input name="ideia" placeholder="ex.: agendamento por WhatsApp para pet shops" required></label>
+          <label class="f">Termo de busca em português<input name="termo_pt" placeholder="ex.: agendamento pet shop"></label>
+          <label class="f">Termo de busca em inglês<input name="termo_en" placeholder="ex.: pet grooming booking"></label>
+          <div class="f wide row"><button class="btn primary" type="submit">Validar agora (sinais públicos)</button><button class="btn" type="button" id="btn-validar-agente">Validação profunda com agentes</button></div>
+        </form>
       </article>
-    </div>
-  </section>
-</main>
+      <div id="v-resultado"></div>
+      <article class="panel"><h2>Validações anteriores</h2><ul class="lista" id="v-historico"></ul></article>
+    </section>
 
-<footer class="foot">Uso pessoal · não comercial · dados só neste navegador · <span id="ultimo-backup"></span></footer>
-
-<!-- Editor de ideia -->
-<dialog id="dlg-ideia" aria-labelledby="ideia-titulo">
-  <form id="form-ideia" method="dialog" novalidate>
-    <header class="dlg-head"><p class="kicker" id="ideia-meta">Ideia</p><h2 id="ideia-titulo">Nova ideia</h2><button type="button" class="x" data-close aria-label="Fechar">×</button></header>
-    <div class="dlg-body fields">
-      <label class="f wide">Título *<input name="titulo" required maxlength="160"></label>
-      <label class="f wide">O que é, em poucas linhas<textarea name="descricao" rows="3"></textarea></label>
-      <label class="f">Status<select name="status"></select></label>
-      <label class="f">Tags (separe por vírgula)<input name="tags" placeholder="automação, python"></label>
-      <label class="f">Interesse<select name="interesse"><option value="1">1 · tanto faz</option><option value="2">2</option><option value="3">3 · curioso</option><option value="4">4</option><option value="5">5 · não paro de pensar</option></select></label>
-      <label class="f">Esforço<select name="esforco"><option value="1">Pequeno · um fim de semana</option><option value="2">Médio · algumas semanas</option><option value="3">Grande · meses</option></select></label>
-      <label class="f wide">Origem (de onde veio)<input name="origem" placeholder="Faísca, conversa, artigo, problema que tive..."></label>
-      <label class="f wide">Notas<textarea name="notas" rows="3"></textarea></label>
-    </div>
-    <footer class="dlg-foot">
-      <button type="button" class="btn danger" id="btn-excluir-ideia">Excluir</button>
-      <span class="row">
-        <button type="button" class="btn" id="btn-virar-projeto">Virar projeto</button>
-        <button type="submit" class="btn primary">Salvar</button>
-      </span>
-    </footer>
-  </form>
-</dialog>
-
-<!-- Editor de projeto -->
-<dialog id="dlg-projeto" aria-labelledby="projeto-titulo">
-  <form id="form-projeto" method="dialog" novalidate>
-    <header class="dlg-head"><p class="kicker" id="projeto-meta">Projeto</p><h2 id="projeto-titulo">Novo projeto</h2><button type="button" class="x" data-close aria-label="Fechar">×</button></header>
-    <div class="dlg-body fields">
-      <label class="f wide">Nome *<input name="nome" required maxlength="120"></label>
-      <label class="f wide">Em uma frase: o que é e para quê<textarea name="resumo" rows="2"></textarea></label>
-      <label class="f">Status<select name="status"></select></label>
-      <label class="f">Tags e tecnologias<input name="tags" placeholder="astro, python, ia"></label>
-      <label class="f">Pasta no repositório<input name="pasta" placeholder="projetos/nome-do-projeto"></label>
-      <label class="f">Link (repositório, site, doc)<input name="link" type="url" placeholder="https://"></label>
-      <label class="f wide">Próximo passo<input name="proximo" placeholder="A menor ação que faz o projeto andar"></label>
-      <label class="f">Data do próximo passo<input name="proximo_data" type="date"></label>
-      <div class="f wide">
-        <span>Checklist de início</span>
-        <ul class="checklist" id="checklist"></ul>
-        <div class="row add-item"><label class="sr-only" for="novo-item">Novo item</label><input id="novo-item" placeholder="Adicionar item"><button type="button" class="btn small" id="btn-add-item">Adicionar</button></div>
+    <!-- TENDÊNCIAS -->
+    <section id="tendencias" hidden>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Trend Hunter</p>
+          <h1><em>Tendências</em></h1>
+          <p class="muted">Crescimento = últimos 3 meses contra os 3 anteriores (GitHub: últimos 90 dias contra os 90 anteriores). Fontes: menções no Hacker News, repositórios novos no GitHub, visitas na Wikipedia e matérias no Google Notícias. Termos em Configurações.</p>
+        </div>
+        <button class="btn primary" type="button" data-tarefa="tendencias">Atualizar tendências</button>
       </div>
-      <div class="f wide" id="cmd-wrap">
-        <span>Criar a pasta do projeto (no terminal, na raiz do repositório)</span>
-        <div class="cmd"><code id="cmd-novo"></code><button type="button" class="btn small" id="btn-copiar-cmd">Copiar</button></div>
-      </div>
-      <label class="f wide">Notas e aprendizados<textarea name="notas" rows="4"></textarea></label>
-    </div>
-    <footer class="dlg-foot">
-      <button type="button" class="btn danger" id="btn-excluir-projeto">Excluir</button>
-      <span class="row"><button type="button" class="btn" data-close>Cancelar</button><button type="submit" class="btn primary">Salvar</button></span>
-    </footer>
-  </form>
-</dialog>
+      <div id="t-lista"></div>
+    </section>
 
-<dialog id="dlg-confirm" class="small" aria-labelledby="confirm-titulo">
-  <form method="dialog">
-    <header class="dlg-head"><h2 id="confirm-titulo"></h2></header>
-    <div class="dlg-body"><p id="confirm-texto"></p></div>
-    <footer class="dlg-foot"><span></span><span class="row"><button class="btn" value="nao">Cancelar</button><button class="btn danger" value="sim" id="confirm-ok">Confirmar</button></span></footer>
+    <!-- CONCORRENTES -->
+    <section id="concorrentes" hidden>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Competitor Analyst</p>
+          <h1>Análise de <em>concorrentes</em></h1>
+          <p class="muted">Apps na App Store do Brasil e dos EUA (nota, avaliações, preço), avaliações de 1 e 2 estrelas dos maiores e alternativas abertas no GitHub.</p>
+        </div>
+      </div>
+      <article class="panel">
+        <form class="fields" id="f-concorrentes" autocomplete="off">
+          <label class="f">Mercado ou produto (português)<input name="termo" placeholder="ex.: agenda salão de beleza" required></label>
+          <label class="f">Termo em inglês (opcional)<input name="termo_en" placeholder="ex.: salon booking"></label>
+          <div class="f wide row"><button class="btn primary" type="submit">Analisar</button></div>
+        </form>
+      </article>
+      <div id="c-resultado"></div>
+      <article class="panel"><h2>Análises anteriores</h2><ul class="lista" id="c-historico"></ul></article>
+    </section>
+
+    <!-- INTERNACIONAL -->
+    <section id="internacional" hidden>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Trend Hunter</p>
+          <h1>Negócios <em>internacionais</em></h1>
+          <p class="muted">Lançamentos recentes com tração no Product Hunt, Show HN e GitHub. Candidatos a adaptar ao Brasil (Pix, nota fiscal, WhatsApp, português).</p>
+        </div>
+        <button class="btn primary" type="button" data-tarefa="internacional">Coletar lançamentos</button>
+      </div>
+      <div class="filters">
+        <input type="search" id="i-q" placeholder="Buscar lançamentos..." aria-label="Buscar lançamentos">
+        <select id="i-fonte" aria-label="Fonte"><option value="">Todas as fontes</option><option>Product Hunt</option><option>Show HN</option><option>GitHub</option></select>
+      </div>
+      <div class="sinais" id="i-lista"></div>
+    </section>
+
+    <!-- AGENTES -->
+    <section id="agentes" hidden>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Agentes de IA</p>
+          <h1>Quem faz <em>o quê</em></h1>
+          <p class="muted">A coleta roda sozinha no servidor. O raciocínio (gerar negócios, validar, qualificar, escrever abordagem) roda nos agentes do Claude Code, que leem e gravam no mesmo armazém. Para executar a fila: abra o Claude Code nesta pasta e digite <code>/processar-pedidos</code>.</p>
+        </div>
+      </div>
+      <article class="panel"><header class="panel-head"><h2>Fila de pedidos</h2><button class="btn small" type="button" data-copiar="/processar-pedidos">Copiar /processar-pedidos</button></header><ul class="lista" id="a-pedidos"></ul></article>
+      <div class="cards" id="a-agentes"></div>
+      <article class="panel"><h2>Comandos</h2><ul class="lista" id="a-comandos"></ul></article>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos" hidden>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Execução</p>
+          <h1>Projetos <em>em execução</em></h1>
+          <p class="muted">Oportunidades que viraram trabalho. A caixa de ideias abaixo é complementar: ideias suas entram aqui e podem ir para validação.</p>
+        </div>
+        <button class="btn primary" type="button" id="btn-novo-projeto">+ Novo projeto</button>
+      </div>
+      <div class="cards" id="j-lista"></div>
+      <article class="panel">
+        <header class="panel-head"><h2>Caixa de ideias (complementar)</h2></header>
+        <form class="row" id="f-ideia" autocomplete="off"><input name="titulo" class="grow" placeholder="Anote uma ideia em uma linha" aria-label="Nova ideia" maxlength="160"><button class="btn" type="submit">Guardar</button></form>
+        <ul class="lista" id="j-ideias"></ul>
+      </article>
+    </section>
+
+    <!-- HISTÓRICO -->
+    <section id="historico" hidden>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Histórico</p>
+          <h1>Histórico de <em>pesquisas</em></h1>
+          <p class="muted">Cada coleta, com o que cada fonte devolveu e os erros. Relatórios diários ficam em <code>dados/inteligencia/relatorios/</code>.</p>
+        </div>
+        <button class="btn" type="button" id="btn-relatorio">Gerar relatório agora</button>
+      </div>
+      <div class="filters"><select id="h-tipo" aria-label="Tipo"><option value="">Todos os tipos</option><option>radar</option><option>prospeccao</option><option>validacao</option><option>concorrentes</option><option>tendencias</option><option>internacional</option></select></div>
+      <div class="tabela-wrap"><table class="tabela" id="h-tabela"><thead><tr><th>Quando</th><th>Tipo</th><th>Parâmetros</th><th>Resultado</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+      <article class="panel"><h2>Relatórios</h2><ul class="lista" id="h-relatorios"></ul></article>
+    </section>
+
+    <!-- CONFIGURAÇÕES -->
+    <section id="config" hidden>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Configurações</p>
+          <h1>Ajuste o <em>radar</em></h1>
+          <p class="muted">Tudo aqui direciona a coleta e os agentes. Salvo em <code id="cfg-pasta">dados/inteligencia/config.json</code>, fora do git.</p>
+        </div>
+        <button class="btn primary" type="button" id="btn-salvar-config">Salvar configurações</button>
+      </div>
+      <form id="f-config" autocomplete="off">
+        <div class="grid-2">
+          <article class="panel fields">
+            <h2 class="f wide">Perfil</h2>
+            <label class="f wide">Competências (uma por linha)<textarea name="perfil.competencias" rows="6"></textarea></label>
+            <label class="f">Cidade base<input name="perfil.cidade_base" placeholder="Cidade, UF"></label>
+            <label class="f">Horas por semana<input name="perfil.horas_semana"></label>
+            <label class="f wide">Cidades para prospecção (uma por linha)<textarea name="perfil.cidades_prospeccao" rows="3" placeholder="Campinas, SP"></textarea></label>
+            <label class="f">Investimento máximo inicial<input name="perfil.investimento_maximo" placeholder="ex.: R$ 500"></label>
+            <label class="f wide">Observações para os agentes<textarea name="perfil.observacoes" rows="3"></textarea></label>
+          </article>
+          <article class="panel fields">
+            <h2 class="f wide">Ofertas que posso vender</h2>
+            <p class="f wide muted small">Usadas para qualificar leads e estimar valor. Preço vazio = não definido (o sistema não inventa preço).</p>
+            <div class="f wide" id="cfg-ofertas"></div>
+            <button class="btn small" type="button" id="btn-add-oferta">+ Oferta</button>
+          </article>
+        </div>
+        <div class="grid-2">
+          <article class="panel fields">
+            <h2 class="f wide">Radar</h2>
+            <div class="f wide row wrap" id="cfg-fontes-radar"></div>
+            <label class="f">Janela (dias)<input name="radar.dias" type="number" min="1" max="90"></label>
+            <label class="f">Força mínima no HN (0–10)<input name="radar.forca_minima" type="number" min="0" max="10"></label>
+            <label class="f wide">Frases de dor no Hacker News (uma por linha; aspas = frase exata)<textarea name="radar.consultas_hn" rows="5"></textarea></label>
+            <label class="f wide">Nichos na App Store BR (uma por linha)<textarea name="radar.nichos_app_store" rows="5"></textarea></label>
+            <label class="f wide">Buscas no Google Notícias (uma por linha)<textarea name="radar.consultas_noticias" rows="3"></textarea></label>
+          </article>
+          <article class="panel fields">
+            <h2 class="f wide">Tendências, prospecção e rotina</h2>
+            <label class="f wide">Termos monitorados (um por linha: <code>termo | en</code> ou <code>termo | pt</code>)<textarea name="tendencias.termos" rows="6"></textarea></label>
+            <label class="f wide">Segmentos favoritos para vender sites (um por linha)<textarea name="prospeccao.segmentos_favoritos" rows="4"></textarea></label>
+            <label class="f wide">Segmentos que vivem de agenda (um por linha)<textarea name="prospeccao.segmentos_agendamento" rows="4"></textarea></label>
+            <label class="f check wide"><input type="checkbox" name="agenda.ativa"> Rotina automática ligada (enquanto o servidor estiver aberto)</label>
+            <label class="f">Radar a cada (horas)<input name="agenda.horas.radar" type="number" min="0"></label>
+            <label class="f">Internacional a cada (horas)<input name="agenda.horas.internacional" type="number" min="0"></label>
+            <label class="f">Tendências a cada (horas)<input name="agenda.horas.tendencias" type="number" min="0"></label>
+            <label class="f">Relatório a cada (horas)<input name="agenda.horas.relatorio" type="number" min="0"></label>
+            <label class="f">Alerta: força do sinal ≥<input name="alertas.forca_sinal" type="number" min="0" max="10"></label>
+            <label class="f">Alerta: nota de lead ≥<input name="alertas.lead" type="number" min="0" max="100"></label>
+            <label class="f">Alerta: nota de oportunidade ≥<input name="alertas.oportunidade" type="number" min="0" max="100"></label>
+            <label class="f">Alerta: crescimento de tendência ≥ %<input name="alertas.crescimento_tendencia" type="number" min="0"></label>
+          </article>
+        </div>
+      </form>
+      <article class="panel"><h2>Fontes</h2><p class="muted small">"Automática" roda no servidor. "Agente" só pela busca web dos agentes, por limite técnico ou de termos de uso.</p><div class="tabela-wrap"><table class="tabela" id="cfg-fontes"><thead><tr><th>Fonte</th><th>Modo</th><th>Uso</th><th>Limite ou motivo</th></tr></thead><tbody></tbody></table></div></article>
+      <article class="panel"><h2>Dados</h2><p class="muted small">Exporta tudo (configuração, sinais, oportunidades, leads, histórico, projetos) num JSON. Guarde em local privado.</p><button class="btn" type="button" id="btn-exportar">Exportar tudo (JSON)</button></article>
+    </section>
+  </main>
+</div>
+
+<!-- Tarefas em andamento -->
+<div class="tarefas" id="tarefas" aria-live="polite"></div>
+
+<!-- Diálogo genérico -->
+<dialog id="dlg" aria-labelledby="dlg-titulo">
+  <form method="dialog" id="dlg-form">
+    <header class="dlg-head"><p class="kicker" id="dlg-kicker"></p><h2 id="dlg-titulo"></h2><button type="button" class="x" data-close aria-label="Fechar">×</button></header>
+    <div class="dlg-body" id="dlg-corpo"></div>
+    <footer class="dlg-foot" id="dlg-pe"></footer>
   </form>
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="faiscas.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
